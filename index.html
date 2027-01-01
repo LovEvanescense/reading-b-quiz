@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《阅读B》Unit 1–4 课后选择题与 Paraphrase 刷题自测</title>
+<style>
+  :root {
+    --bg: #F4F6FA;
+    --surface: #FFFFFF;
+    --surface-muted: #F8FAFC;
+    --navy: #1B365D;
+    --navy-hover: #142947;
+    --navy-soft: #EBF0F7;
+    --indigo: #4338CA;
+    --indigo-soft: #EEF2FF;
+    --border: #DCE3EE;
+    --border-strong: #C2CEE0;
+    --text: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --ok-border: #86EFAC;
+    --bad: #BE123C;
+    --bad-bg: #FFE4E6;
+    --bad-border: #FDA4AF;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  .topbar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px 18px 10px;
+  }
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--navy-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+  .stat-item strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+  .stat-ok strong { color: var(--ok); }
+  .stat-bad strong { color: var(--bad); }
+  .stat-acc strong { color: var(--indigo); }
+
+  .progress-track {
+    width: 100%;
+    height: 5px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--navy), var(--indigo));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Filter Tabs */
+  .tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tab-btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .tab-btn.tab-wrong.active {
+    background: var(--bad);
+    border-color: var(--bad);
+  }
+  .tab-count {
+    font-size: 11px;
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Utility Controls */
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ctrl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ctrl-btn:hover {
+    background: var(--navy-soft);
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .ctrl-btn.on {
+    background: var(--indigo-soft);
+    border-color: var(--indigo);
+    color: var(--indigo);
+  }
+  .ctrl-btn.danger:hover {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+  .ctrl-btn.confirm-reset {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #FFFFFF;
+  }
+
+  /* Accuracy Summary Panel */
+  .summary-panel {
+    max-width: 1000px;
+    margin: 14px auto 0;
+    padding: 0 18px;
+    display: none;
+  }
+  .summary-panel.open { display: block; }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+  .summary-card h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .summary-table th, .summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .summary-table th {
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .summary-table td:first-child, .summary-table th:first-child { text-align: left; }
+  .summary-table tr:last-child td { border-bottom: none; font-weight: 700; background: var(--navy-soft); }
+
+  /* Main Quiz Container */
+  .container {
+    max-width: 1000px;
+    margin: 16px auto 60px;
+    padding: 0 18px;
+  }
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .empty-state strong {
+    display: block;
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease;
+  }
+  .q-card.is-correct { border-left: 5px solid var(--ok); }
+  .q-card.is-wrong { border-left: 5px solid var(--bad); }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .badge-num {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge-sec {
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .badge-para {
+    background: var(--indigo-soft);
+    color: var(--indigo);
+  }
+  .badge-lock {
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-weight: 600;
+  }
+  .badge-status-ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .badge-status-bad {
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-retry {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-retry:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: var(--navy-soft);
+  }
+
+  /* Stems & Source Sentence */
+  .stem-en {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 6px;
+    line-height: 1.55;
+  }
+  .stem-zh {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+    padding: 4px 10px;
+    background: var(--surface-muted);
+    border-radius: 6px;
+    border-left: 3px solid var(--border-strong);
+  }
+  .para-quote {
+    margin: 8px 0 12px;
+    padding: 13px 16px;
+    background: #F5F7FF;
+    border: 1px solid #D9E0FA;
+    border-left: 4px solid var(--indigo);
+    border-radius: 8px;
+  }
+  .para-focus {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: #E0E7FF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .para-source-en {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .para-source-zh {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed #C7D2FE;
+  }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .opt-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy);
+    background: #F8FAFE;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .opt-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .opt-en {
+    display: block;
+    font-size: 14.2px;
+    line-height: 1.48;
+    color: var(--text);
+  }
+  .opt-zh {
+    display: block;
+    font-size: 12.8px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .opt-mark {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-left: 4px;
+    align-self: center;
+  }
+
+  .opt-btn.opt-correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+  }
+  .opt-btn.opt-correct .opt-letter {
+    background: var(--ok);
+    color: #FFFFFF;
+  }
+  .opt-btn.opt-correct .opt-mark {
+    color: var(--ok);
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .opt-btn.opt-wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+  }
+  .opt-btn.opt-wrong .opt-letter {
+    background: var(--bad);
+    color: #FFFFFF;
+  }
+  .opt-btn.opt-wrong .opt-mark {
+    color: var(--bad);
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Explanation Panel */
+  .exp-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13.2px;
+    line-height: 1.6;
+  }
+  .exp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-ans {
+    font-weight: 700;
+    color: var(--ok);
+    background: var(--ok-bg);
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .exp-chip {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    padding: 1px 8px;
+    border-radius: 6px;
+  }
+  .exp-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .exp-label {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 12px;
+    background: var(--navy-soft);
+    border-radius: 5px;
+    padding: 2px 6px;
+    text-align: center;
+    align-self: start;
+    line-height: 1.45;
+  }
+  .exp-label.para-lb {
+    color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+  .exp-text {
+    color: var(--text);
+    word-break: break-word;
+  }
+  .exp-text.evidence {
+    color: #334155;
+    font-style: italic;
+  }
+
+  .footer-note {
+    max-width: 1000px;
+    margin: 24px auto 40px;
+    padding: 0 18px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 10px 12px 9px; }
+    .brand h1 { font-size: 16px; }
+    .container, .summary-panel { padding: 0 12px; }
+    .q-card { padding: 15px 14px; }
+    .exp-row { grid-template-columns: 1fr; gap: 3px; }
+    .exp-label { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="header-row">
+      <div class="brand">
+        <h1>《阅读B》课后选择题 &amp; Paraphrase 刷题自测</h1>
+        <span class="brand-sub">离线版 · 共 49 题</span>
+      </div>
+      <div class="stats-pill" id="stats-bar">
+        <span class="stat-item">已答 <strong id="stat-answered">0</strong> / 49</span>
+        <span class="stat-item stat-ok">答对 <strong id="stat-correct">0</strong></span>
+        <span class="stat-item stat-bad">答错 <strong id="stat-wrong">0</strong></span>
+        <span class="stat-item stat-acc">正确率 <strong id="stat-acc">–</strong></span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="tabs-row" id="tabs-row" role="tablist"></div>
+    <div class="controls-row">
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="btn-toggle-zh">显示中文辅助</button>
+        <button type="button" class="ctrl-btn" id="btn-toggle-shuffle">打乱选项顺序（防背字母）</button>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="ctrl-btn" id="btn-toggle-summary">查看正确率详情</button>
+        <button type="button" class="ctrl-btn danger" id="btn-reset">重置进度</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="summary-panel" id="summary-panel" aria-label="各板块正确率统计">
+  <div class="summary-card">
+    <h2>各板块答题进度与正确率</h2>
+    <table class="summary-table">
+      <thead>
+        <tr><th>板块</th><th>题数</th><th>已答</th><th>答对</th><th>答错</th><th>正确率</th></tr>
+      </thead>
+      <tbody id="summary-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<main class="container" id="quiz-container"></main>
+
+<div class="footer-note">
+  数据来源：《阅读B_第一至四单元逐句精读与课后练习详解.pdf》（39 题答案已与 P.88 速查表校验一致；U1 Paraphrase 正确项逐字取自「文档原答」）。作答记录保存在当前浏览器本地。
+</div>
+
+<script id="quiz-data" type="application/json">{"meta": {"title": "《阅读B》第一至四单元课后选择题与 Unit 1 Paraphrase 期末刷题库", "source_pdf": "阅读B_第一至四单元逐句精读与课后练习详解.pdf", "total_questions": 49, "sections": [{"id": "u1_reading", "label": "Unit 1 阅读", "en_label": "Unit 1 · Party Politics (Reading Comprehension)", "count": 10}, {"id": "u1_paraphrase", "label": "Unit 1 Paraphrase", "en_label": "Unit 1 · Party Politics (Paraphrase Selection)", "count": 10}, {"id": "u2_reading", "label": "Unit 2", "en_label": "Unit 2 · The New Singles (Reading Comprehension)", "count": 10}, {"id": "u3_reading", "label": "Unit 3", "en_label": "Unit 3 · Doctor’s Dilemma: Treat or Let Die? (Reading Comprehension)", "count": 10}, {"id": "u4_reading", "label": "Unit 4", "en_label": "Unit 4 · The Cultural Patterning of Space (Reading Comprehension)", "count": 9}], "five_option_ids": ["u1_r_03", "u1_r_07", "u1_r_08"], "locked_order_ids": ["u1_r_03", "u1_r_07", "u1_r_08", "u3_r_01", "u3_r_02", "u4_r_06"], "paraphrase_answer_distribution": {"A": 3, "B": 2, "C": 3, "D": 2}, "p88_review_notes": [{"ref": "U1 / 08", "note": "C 概括仍要留意穿着。D 的得体要求也有依据，组合项 E 与 C 存在语义重叠。"}, {"ref": "U2 / 05", "note": "题干要求找不符合的选项。待在家里看录像、喝啤酒对应文中的单身男性。"}, {"ref": "U4 / 05", "note": "题干中的 This 指向不够明确。按需要说明空间关系这一读法，选择霍皮文化。"}], "excluded_sections": ["课文正文", "U2 表格归纳", "U3/U4 讨论题", "U2 英译汉自测", "U1 改写题中的建议改写与修辞作答"]}, "questions": [{"id": "u1_r_01", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 1, "source_page": 18, "source_refs": ["1.04 / p.2"], "question_type": "细节", "stem_en": "According to the text, the annual Christmas party is a chance for merriment because it enables employees to enjoy ________.", "stem_zh": "根据课文，一年一度的圣诞聚会能给员工带来欢乐，是因为它让员工享受到什么？", "options": [{"key": "A", "en": "pocketing felt-tipped pens", "zh": "顺手把毡头笔揣进口袋"}, {"key": "B", "en": "chatting with the boss", "zh": "与老板闲聊"}, {"key": "C", "en": "compliments from everyone", "zh": "所有人的赞美"}, {"key": "D", "en": "a spirit of fun", "zh": "欢乐的气氛"}], "answer": "D", "evidence": "a spirit of fun replacing such ugly work realities as sexual harassment", "analysis": "首段列出暂时放下工作、免费吃喝和欢乐气氛三大因素。D 直接复现第三项，说明员工为何能暂时忘却工作中的不快。", "distinction": "A 来自第3段，是讽刺员工顺手拿走公物的比喻。B、C 都没有被列入这三项。", "lock_option_order": false}, {"id": "u1_r_02", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 2, "source_page": 18, "source_refs": ["1.04 / p.2", "8.04 / p.6"], "question_type": "推断", "stem_en": "From the author’s point of view, one’s daily routine work is usually ________.", "stem_zh": "在作者看来，人们日复一日的例行工作通常是怎样的？", "options": [{"key": "A", "en": "fascinating", "zh": "引人入胜的"}, {"key": "B", "en": "meaningful", "zh": "有意义的"}, {"key": "C", "en": "unexciting", "zh": "平淡乏味的"}, {"key": "D", "en": "attractive", "zh": "有吸引力的"}], "answer": "C", "evidence": "time off from work … Seeing the boss and having a good time are best not scheduled at the same time.", "analysis": "第一段把暂时不用工作当作聚会的乐趣，第8段又打趣说见老板和寻开心最好错开。由这种反差看，C 最符合文中的调侃。", "distinction": "B 讨论工作的价值，题目问的是工作给人的感受。A、D 都把日常工作说得很吸引人，方向相反。", "lock_option_order": false}, {"id": "u1_r_03", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 3, "source_page": 19, "source_refs": ["5.01 / p.4"], "question_type": "并列列举", "stem_en": "Most people tend to think that business entertaining frees one from the pressure of ________.", "stem_zh": "多数人往往以为，商务应酬可以让人摆脱哪些方面的压力？", "options": [{"key": "A", "en": "time", "zh": "时间"}, {"key": "B", "en": "individual responsibility", "zh": "个人责任"}, {"key": "C", "en": "etiquette", "zh": "礼仪"}, {"key": "D", "en": "all of the above", "zh": "以上各项"}, {"key": "E", "en": "B and C", "zh": "B 和 C 两项"}], "answer": "D", "evidence": "the burdens of time, effort, money, individual responsibility — and the etiquette connected with them", "analysis": "逐项对照第5段，time 对应 A，individual responsibility 对应 B，etiquette 对应 C，三项都在列举之中，因此选 D。", "distinction": "E 漏掉了时间。题干的 tend to think 呼应原文 appears，问的是人们的看法，作者随后会质疑这种看法。", "lock_option_order": true}, {"id": "u1_r_04", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 4, "source_page": 19, "source_refs": ["6.02 / p.5", "6.04 / p.5"], "question_type": "推断", "stem_en": "It can be inferred from the article that etiquette is something ________.", "stem_zh": "根据文章可以推断，礼仪具有怎样的特点？", "options": [{"key": "A", "en": "that exists in every social occasion", "zh": "存在于各种社交场合"}, {"key": "B", "en": "welcomed by all party-goers", "zh": "受到所有赴会者的欢迎"}, {"key": "C", "en": "ignored at office parties", "zh": "在公司聚会上会被忽视"}, {"key": "D", "en": "favored by employers", "zh": "深受雇主青睐"}], "answer": "A", "evidence": "does not recognize any holidays from etiquette … Office parties differ from private ones but are no freer from rules.", "analysis": "作者说礼仪也没有假期。公司聚会与私人聚会虽有区别，两者都有规矩。A 概括了作者所强调的普遍性。", "distinction": "C 只描述部分人的实际表现。B 的 all 过于绝对，D 又把范围缩小到雇主，均缺少依据。", "lock_option_order": false}, {"id": "u1_r_05", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 5, "source_page": 20, "source_refs": ["8.04 / p.6"], "question_type": "原意改写", "stem_en": "An office party has one principle in common with normal workplace environments: ________.", "stem_zh": "公司聚会与平日的工作场合有一条共同的原则，即什么？", "options": [{"key": "A", "en": "to always be punctual", "zh": "始终守时"}, {"key": "B", "en": "not to plan enjoyable activities within sight of the boss", "zh": "别在老板眼皮底下安排娱乐活动"}, {"key": "C", "en": "to talk to the boss politely", "zh": "礼貌地同老板谈话"}, {"key": "D", "en": "to seek every possible chance to promote one’s business ideas", "zh": "抓住一切机会推销自己的业务构想"}], "answer": "B", "evidence": "Seeing the boss and having a good time are best not scheduled at the same time.", "analysis": "原句把“见老板”和“寻开心”并列，说两件事最好错开。B 把时间上的错开改写成避开老板的视线，最贴近这里的玩笑。", "distinction": "C 是常识，原文这条“职场准则”另有所指。D 在第12至13段恰好被当作令人尴尬的行为来写。", "lock_option_order": false}, {"id": "u1_r_06", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 6, "source_page": 20, "source_refs": ["9.02 / p.6", "9.03 / p.6"], "question_type": "细节", "stem_en": "According to the author, if an employer makes the most of an office party with regard to praising his employees, the reaction may be ________.", "stem_zh": "作者认为，老板若想借公司聚会的机会好好夸奖员工，得到的反应可能如何？", "options": [{"key": "A", "en": "surprisingly satisfactory", "zh": "出乎意料地令人满意"}, {"key": "B", "en": "not rewarding at all", "zh": "毫无收获"}, {"key": "C", "en": "an accepted form of etiquette", "zh": "一种公认的礼节"}, {"key": "D", "en": "not quite what he had hoped for", "zh": "不大符合他的预期"}], "answer": "D", "evidence": "The reaction is not quite what was hoped for. … this is an employee’s guest", "analysis": "老板背出练好的赞美之词，才发现对方只是员工带来的客人。原文的被动表达 what was hoped for 换成 he had hoped for，意思没有变。", "distinction": "B 的 not ... at all 直接断言毫无收获。原文用 not quite 轻描淡写地说与预期有差距，D 更准确。", "lock_option_order": false}, {"id": "u1_r_07", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 7, "source_page": 21, "source_refs": ["14.02 / p.10", "15.03 / p.10"], "question_type": "跨段推断", "stem_en": "An employee will be considered naive if he ________.", "stem_zh": "员工如果怎么做，就会被认为很天真？", "options": [{"key": "A", "en": "thinks he can share his business ideas with the boss at an office party", "zh": "以为能在公司聚会上同老板交流业务构想"}, {"key": "B", "en": "develops a romance with a colleague at an office party", "zh": "在公司聚会上与同事发展恋情"}, {"key": "C", "en": "worries about others’ judgment and criticism", "zh": "担心别人对自己的评价和批评"}, {"key": "D", "en": "thinks that he can let loose with personal opinions without any worrying", "zh": "以为可以毫无顾虑地畅所欲言"}, {"key": "E", "en": "A, B and D", "zh": "A、B 和 D 三项"}], "answer": "D", "evidence": "unload opinions without any career consequence … the naive have taken this at face value", "analysis": "第14段反问是否可以尽吐心声而无损前程，第15段随即说天真的人把公司的客套话当了真。D 同时保留“畅所欲言”和“不计后果”。", "distinction": "A、B 在文章里确实出现过，但作者把 naive 直接用于相信自己可以完全放松的人，故不能把A、B 一并算入 E。", "lock_option_order": true}, {"id": "u1_r_08", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 8, "source_page": 21, "source_refs": ["16.01 / p.11", "24.01 / p.15"], "question_type": "选项辨析", "stem_en": "It is implied in the passage that no matter how informal an office party might be, the employees who attend such an event should ________.", "stem_zh": "文章暗示，无论公司聚会有多随意，参加聚会的员工都应该怎么做？", "options": [{"key": "A", "en": "wear whatever they like", "zh": "想穿什么就穿什么"}, {"key": "B", "en": "not bother about their dress", "zh": "不用费心考虑着装"}, {"key": "C", "en": "still be concerned about the clothes they wear", "zh": "仍然要留意自己的穿着"}, {"key": "D", "en": "still dress carefully and decently", "zh": "仍然应该精心打扮、穿着得体"}, {"key": "E", "en": "C and D", "zh": "C 和 D 两项"}], "answer": "C", "evidence": "may not know what the bosses might consider vulgar in evening wear … dress as the executives do", "analysis": "按所给答案选 C。第16段提醒员工，老板仍可能评价他们的穿着。C 直接概括了“不管聚会多随意，仍须在意着装”这一点。", "distinction": "D 的“穿着得体”也能从第24段得到支持，因此 E 有一定合理性。三项语义重叠，不能仅靠课文断言 D 一定错。", "lock_option_order": true}, {"id": "u1_r_09", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 9, "source_page": 22, "source_refs": ["18.01 / p.11", "18.02 / p.11"], "question_type": "目的", "stem_en": "To pay attention to etiquette at an office party is ________.", "stem_zh": "参加公司聚会时讲究礼仪，目的是什么？", "options": [{"key": "A", "en": "to prevent one from spoiling one’s career", "zh": "防止自己毁掉职业前途"}, {"key": "B", "en": "to prevent one from spoiling the party", "zh": "防止自己破坏聚会气氛"}, {"key": "C", "en": "to prevent one from criticizing employers", "zh": "防止自己批评雇主"}, {"key": "D", "en": "to prevent one from making bad jokes about other employees", "zh": "防止自己拿其他员工开不恰当的玩笑"}], "answer": "A", "evidence": "It is not that Miss Manners wants to spoil the office party … She just wants to prevent it from spoiling careers.", "analysis": "第二句中的 it 指公司聚会，spoiling 的宾语是 careers。作者提出警告，是要防止员工在聚会上的举动危及职业前途。", "distinction": "B 把第一句中作者否认的事情当成目的。C、D 至多是需要留意的具体行为，不能概括根本目的。", "lock_option_order": false}, {"id": "u1_r_10", "section": "u1_reading", "kind": "reading", "unit": 1, "unit_title": "Party Politics", "number": 10, "source_page": 22, "source_refs": ["23.01 / p.14", "23.03 / p.15"], "question_type": "观点", "stem_en": "According to the author’s point of view, the style of a party should be ________.", "stem_zh": "在作者看来，聚会的风格应当符合什么标准？", "options": [{"key": "A", "en": "what employees are used to", "zh": "员工所习惯的风格"}, {"key": "B", "en": "what employees hope for", "zh": "员工所期待的风格"}, {"key": "C", "en": "what meets the needs of both employees and employers", "zh": "同时满足员工和雇主需要的风格"}, {"key": "D", "en": "what employers have outgrown", "zh": "雇主自认为早已不再喜欢的风格"}], "answer": "B", "evidence": "what employees are used to … What employees want is a taste of high-level entertaining.", "analysis": "作者先驳斥“按员工习惯来办”的想法，再说员工想体验高规格的款待。want 与 hope for 对应，B 才是作者的主张。", "distinction": "A 的原词确实出现在文章里，但受到 erroneously 的否定。D 属于高管的自我判断，C 听起来周全，文中却没有这样主张。", "lock_option_order": false}, {"id": "u1_p_01", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 1, "source_page": 23, "source_refs": ["1.03 / p.2"], "question_type": "句子改写", "focus_phrases": "looped around / be looped", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "All it takes to turn this into holiday merriment is a bit of greenery looped around the office— the staff will soon be looped, too.", "source_zh": "要让这份热闹带上点节日气氛，只消在办公室里绕上几圈绿枝——用不了多久，员工们也会喝得晕头转向。", "options": [{"key": "A", "en": "Putting green ropes around the workplace turns the office into a holiday ground, and the employees will soon be tied in circles as well.", "zh": "在办公场所绕上绿色绳索会把办公室变成节日场地，员工很快也会被绳子绕圈捆住。"}, {"key": "B", "en": "Only expensive holiday decorations throughout the whole building can bring a festive mood, yet the employees will still feel bored and unhappy there.", "zh": "只有给整栋大楼装上昂贵的节日装饰才能带来节庆气氛，但员工在那里依然会感到无聊和不快。"}, {"key": "C", "en": "A small piece of lawn outside the office will create the same merry atmosphere as that of a holiday and the staff will easily enjoy themselves.", "zh": "办公室外的一小块草坪就能营造节日般的欢乐气氛，员工也很容易玩得开心。"}, {"key": "D", "en": "The company requires all employees to cancel their holiday celebrations and spend the afternoon planting green trees around the office for extra work.", "zh": "公司要求全体员工取消节日庆祝活动，把下午的时间用来在办公室周围种绿树加班。"}], "answer": "C", "doc_answer_en": "A small piece of lawn outside the office will create the same merry atmosphere as that of a holiday and the staff will easily enjoy themselves.", "doc_answer_zh": "办公室外的一小块草坪就能营造节日般的欢乐气氛，员工也很容易玩得开心。", "explanation": "A 将 looped 荒谬直译成“绳索绕圈捆住”；B 立场写反，原句强调只需少量绿意就能带来节日欢乐，并非昂贵装饰或员工无聊；D 无中生有，把节日聚会曲解成取消庆祝并种树加班。", "lock_option_order": false}, {"id": "u1_p_02", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 2, "source_page": 23, "source_refs": ["2.01 / p.3"], "question_type": "句子改写", "focus_phrases": "pesky obligations / wallflowers", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "Furthermore, partygoers figure, it offers relief from such pesky obligations as thanking anyone or being kind to wallflowers because there really aren’t any hosts.", "source_zh": "再说，参加聚会的人心想，既然根本就没人做东，那些烦人的礼数自然也就免了，既不必向谁道谢，也不用去关照那些落单的人。", "options": [{"key": "A", "en": "Since it seems that the office party is free, the participants feel greatly relaxed. They no longer care about the annoying etiquette rules for common gatherings such as expressing gratefulness to the host or showing consideration towards others in the parties.", "zh": "参加者觉得聚会似乎免费，因而放松下来，不再在意感谢主人或关照他人等礼节。"}, {"key": "B", "en": "Because there are no hosts to supervise them, the partygoers feel free to skip the tiring duties. They neither thank the staff nor bother watering the decorative flowers hanging on the office walls during the party.", "zh": "因为没有主人监督，赴会者觉得可以省去劳累的义务。他们既不感谢工作人员，也懒得给聚会时挂在办公室墙上的装饰花浇水。"}, {"key": "C", "en": "Because the office party has no clear host, the participants feel especially anxious and pressured. They try even harder to obey strict social obligations such as thanking every organizer politely and taking careful care of shy guests.", "zh": "由于公司聚会没有明确的主人，参加者感到格外焦虑和有压力。他们更加努力遵守严格的社交礼数，比如礼貌感谢每位组织者并细心照顾害羞的客人。"}, {"key": "D", "en": "Because the hosts are tired of organizing common gatherings, they decide to cancel the office party completely. They think thanking guests and welcoming quiet attendees are burdensome duties that no company should ever pay for.", "zh": "因为主人们厌倦了组织普通聚会，他们决定彻底取消公司聚会。他们觉得感谢客人和招呼安静的赴会者是任何公司都不该花钱承担的繁重义务。"}], "answer": "A", "doc_answer_en": "Since it seems that the office party is free, the participants feel greatly relaxed. They no longer care about the annoying etiquette rules for common gatherings such as expressing gratefulness to the host or showing consideration towards others in the parties.", "doc_answer_zh": "参加者觉得聚会似乎免费，因而放松下来，不再在意感谢主人或关照他人等礼节。", "explanation": "B 将习语 wallflowers（落单/受冷落的人）荒谬直译成“墙上的装饰花”；C 态度写反，原句说赴会者以为免去了礼数负担，而非更焦虑、更守礼；D 偷换主语且无中生有，将赴会者的想法改成主人取消聚会。", "lock_option_order": false}, {"id": "u1_p_03", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 3, "source_page": 24, "source_refs": ["3.01 / p.3"], "question_type": "句子改写", "focus_phrases": "there for the taking / pocketing", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "This is all pure hospitality — there for the taking, like the office-supplied felt-tipped pens everyone has been pocketing all year.", "source_zh": "这全是一片盛情，尽管受用就是了，就跟办公室配发的那些毡头笔一样，大家一年到头不都顺手往兜里揣吗？", "options": [{"key": "A", "en": "Because of the strict company rules, nothing at the office party is free and guests are strictly forbidden from touching any food or borrowing the felt-tipped pens supplied for daily office work.", "zh": "由于公司规定严格，聚会上的任何东西都不免费，客人严禁碰触食物或借用日常办公配发的毡头笔。"}, {"key": "B", "en": "To show sincere hospitality, the company sews special pockets onto every employee's coat so that everyone can safely carry their own personal felt-tipped pens to the holiday party all year round.", "zh": "为表示真诚款待，公司给每位员工的外套缝上特制口袋，好让大家一年到头都能安全带着自己的私人毡头笔来参加聚会。"}, {"key": "C", "en": "Out of gratitude for the company's hospitality, all employees willingly pay for the party expenses and return every office-supplied pen they accidentally took from the workplace during the past year.", "zh": "出于对公司款待的感激，所有员工主动分摊聚会费用，并归还过去一年不小心从办公室拿走的每一支公用笔。"}, {"key": "D", "en": "Thanks to the generous hosts, everything at the office party is free and partygoers can take away anything they would like such as some office stationery they have been taking home all the time.", "zh": "主人慷慨，聚会上的东西都免费，客人可以随意拿走，就像一直带回家的办公文具一样。"}], "answer": "D", "doc_answer_en": "Thanks to the generous hosts, everything at the office party is free and partygoers can take away anything they would like such as some office stationery they have been taking home all the time.", "doc_answer_zh": "主人慷慨，聚会上的东西都免费，客人可以随意拿走，就像一直带回家的办公文具一样。", "explanation": "A 语义写反，原句调侃大家觉得一切免费可随意拿取，并非严禁碰触；B 把 pocketing（顺手揣兜拿走）荒谬直译成“缝特制口袋”；C 事实写反，文中并无员工分摊费用或归还办公文具之意。", "lock_option_order": false}, {"id": "u1_p_04", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 4, "source_page": 24, "source_refs": ["4.01 / p.4"], "question_type": "句子改写", "focus_phrases": "give-and-take / no-fault / a godsend", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "For those still dimly aware of the once-standard give-and-take of real social life, this no-fault approach to business entertaining seems a godsend.", "source_zh": "对那些还依稀记得从前社交讲究礼尚往来的人来说，这种谁也不用担责的商务应酬方式简直是天赐的福音。", "options": [{"key": "A", "en": "Some partygoers still remember that real social life requires mutual exchange between hosts and guests. For these people, such an obligation-free company party feels like an unbearable disaster and a heavy burden.", "zh": "有些赴会者仍记得真正的社交讲究主客互惠。对这些人来说，这种免除义务的公司聚会感觉像是难以忍受的灾难和沉重负担。"}, {"key": "B", "en": "Some partygoers may still be aware of the reality in life, that is, if you want to take you have to give. For these people, such free office party looks like a generous gift from the god.", "zh": "有些人仍记得有所得就得有所付出。对他们来说，这样的免费聚会仿佛是上天的厚礼。"}, {"key": "C", "en": "Some partygoers have completely forgotten traditional manners in daily life. For these people, a business gathering with zero technical mistakes seems like an official religious ceremony sent directly by the church.", "zh": "有些赴会者完全忘记了日常传统礼节。对他们来说，一场零技术失误的商务聚会仿佛是教会直接派来的正式宗教仪式。"}, {"key": "D", "en": "Some partygoers believe that real social life means taking everything while never giving anything back. For these people, a company party is a rare chance to donate their own money to religious charities.", "zh": "有些赴会者认为真正的社交就是只索取而不回报。对他们来说，公司聚会是把自己的钱捐给宗教慈善机构的难得机会。"}], "answer": "B", "doc_answer_en": "Some partygoers may still be aware of the reality in life, that is, if you want to take you have to give. For these people, such free office party looks like a generous gift from the god.", "doc_answer_zh": "有些人仍记得有所得就得有所付出。对他们来说，这样的免费聚会仿佛是上天的厚礼。", "explanation": "A 态度写反，把 a godsend（天赐福音）说成灾难和负担；C 歪曲 dimly aware 为“完全忘记”，还将 no-fault、godsend 荒谬直译成零技术失误和宗教仪式；D 曲解 give-and-take，且无中生有地编造向慈善机构捐款。", "lock_option_order": false}, {"id": "u1_p_05", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 5, "source_page": 25, "source_refs": ["6.02 / p.5"], "question_type": "句子改写", "focus_phrases": "flinty / holidays from etiquette", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "Flinty Miss Manners does not recognize any holidays from etiquette.", "source_zh": "铁面无私的“礼仪小姐”可不承认礼仪也能放假。", "options": [{"key": "A", "en": "Miss Manners agrees that people can freely ignore etiquette rules during holiday parties.", "zh": "“礼仪小姐”同意人们在节日聚会期间可以随意无视礼仪规则。"}, {"key": "B", "en": "Strict Miss Manners refuses to recognize any public holidays or allow office celebrations.", "zh": "严厉的“礼仪小姐”拒绝承认任何公共假期，也不允许举办办公室庆祝活动。"}, {"key": "C", "en": "A cold-hearted woman named Miss Manners knows nothing about modern holiday etiquette rules.", "zh": "一位名叫“礼仪小姐”的冷酷女子对现代节日礼仪规则一无所知。"}, {"key": "D", "en": "The rules for etiquette still need to be observed in every kind of parties.", "zh": "各种聚会都仍需遵守礼仪规则。"}], "answer": "D", "doc_answer_en": "The rules for etiquette still need to be observed in every kind of parties.", "doc_answer_zh": "各种聚会都仍需遵守礼仪规则。", "explanation": "A 立场写反，原句不承认礼仪有假期，并非允许放宽礼仪；B 将 holidays from etiquette（暂免礼数）字面曲解为否认公共假期；C 错解 flinty 与 recognize，误称她对礼仪一无所知。", "lock_option_order": false}, {"id": "u1_p_06", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 6, "source_page": 25, "source_refs": ["8.02 / p.6"], "question_type": "句子改写", "focus_phrases": "discourage / slither in", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "It might discourage hospitable bosses to see guests staring at them in horror and then slithering in by a side door.", "source_zh": "热情好客的老板要是看到客人惊恐地瞪着自己，接着又从侧门溜进来，恐怕也会有些泄气。", "options": [{"key": "A", "en": "The warmhearted hosts may feel annoyed and depressed when they see that the guests are unwilling to approach them and try to keep away from them as much as possible.", "zh": "热情的主人看到客人不愿靠近、极力躲避，可能会感到恼火和沮丧。"}, {"key": "B", "en": "The welcoming bosses will feel encouraged and delighted when they notice that their guests look at them with admiration and rush through the main entrance to greet them.", "zh": "热情的老板看到客人们钦佩地望着自己，并从正门快步走来打招呼，会感到备受鼓舞和欣喜。"}, {"key": "C", "en": "The polite guests may feel disappointed and hurt when they find that the unfriendly bosses glare at them angrily and quietly slip out through a side door to avoid talking.", "zh": "礼貌的客人发现不友好的老板怒视自己并从侧门悄悄溜走以避开交谈，可能会感到失望和受伤。"}, {"key": "D", "en": "The hospitable employers may feel frightened when they discover terrifying snakes staring at the guests and crawling quietly into the office party through an unlocked side door.", "zh": "热情好客的雇主发现可怕的蛇盯着客人并从未锁的侧门悄悄爬进聚会现场，可能会感到害怕。"}], "answer": "A", "doc_answer_en": "The warmhearted hosts may feel annoyed and depressed when they see that the guests are unwilling to approach them and try to keep away from them as much as possible.", "doc_answer_zh": "热情的主人看到客人不愿靠近、极力躲避，可能会感到恼火和沮丧。", "explanation": "B 情绪与动作完全写反，原句是老板泄气、客人躲避，而非老板欣喜、客人钦佩；C 偷换主客对象，把客人躲老板颠倒成老板躲客人；D 把 slither（溜进）荒谬直译成真的蛇爬进来。", "lock_option_order": false}, {"id": "u1_p_07", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 7, "source_page": 26, "source_refs": ["10.01 / p.7"], "question_type": "句子改写", "focus_phrases": "and guest / ticklish / calls itself", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "Now, the reason the invitation said “and guest” was to avoid the ticklish issue of who is still married to whom and what the spouse calls itself.", "source_zh": "说起来，请柬上之所以写“及一位来宾”，就是为了避开这些棘手的问题。究竟谁跟谁还是夫妻？人家的配偶又怎么称呼自己？", "options": [{"key": "A", "en": "In writing an invitation, the host deliberately wrote \"and guest\" because spouses were strictly forbidden from attending the company party and employees were encouraged to invite unfamiliar business clients instead.", "zh": "主人在请柬上特意写“及一位来宾”，是因为严禁配偶参加公司聚会，而鼓励员工改带不熟悉的商业客户前来。"}, {"key": "B", "en": "In writing an invitation, the host printed \"and guest\" to avoid a funny joke that makes married couples laugh too hard and to stop their spouses from making phone calls during dinner.", "zh": "主人在请柬上印上“及一位来宾”，是为了避免让已婚夫妇笑得太厉害的滑稽玩笑，并阻止配偶在晚餐时打电话。"}, {"key": "C", "en": "In writing an invitation, the host tended to use \"and guest\" rather than \"and spouse\" or \"and Mrs./Mr./Ms so and so\" in order to avoid problems or angers resulted from the ignorance of the guests' identities or families.", "zh": "主人在请柬上写“及一位来宾”，避开具体的配偶称谓，以免因不了解客人身份或家庭情况而招来不快。"}, {"key": "D", "en": "In writing an invitation, the guests asked the company to use the shorter phrase \"and guest\" merely to save printing costs and to force every married employee to publicly report their family status.", "zh": "客人们要求公司在请柬上使用更短的“及一位来宾”，只是为了节省印刷成本，并迫使每位已婚员工公开汇报家庭状况。"}], "answer": "C", "doc_answer_en": "In writing an invitation, the host tended to use \"and guest\" rather than \"and spouse\" or \"and Mrs./Mr./Ms so and so\" in order to avoid problems or angers resulted from the ignorance of the guests' identities or families.", "doc_answer_zh": "主人在请柬上写“及一位来宾”，避开具体的配偶称谓，以免因不了解客人身份或家庭情况而招来不快。", "explanation": "A 无中生有，并非禁止配偶出席或改带客户；B 把 ticklish（棘手的）荒谬直译成“好笑的”，又把 calls itself（如何自称）误作“打电话”；D 偷换主语且目的写反，原句是要回避而非迫使公开婚姻状况。", "lock_option_order": false}, {"id": "u1_p_08", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 8, "source_page": 26, "source_refs": ["13.04 / p.10"], "question_type": "句子改写", "focus_phrases": "manage to cut through / importuning", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "In one evening, they manage to cut through the entire hierarchy and procedures the boss has painstakingly established for the purpose of being spared this kind of importuning.", "source_zh": "老板为了免受这类纠缠，煞费苦心地设下了层层管理关卡和办事程序，他们却只用一个晚上就把这些全绕过去了。", "options": [{"key": "A", "en": "The bosses enthusiastically abolish all company ranks and office procedures in a single evening. They have worked hard for years just to invite employees to share personal requests freely at the party.", "zh": "老板们在一晚之内热情废除了所有公司等级和办事程序。他们努力多年，正是为了邀请员工在聚会上畅所欲言地提出个人请求。"}, {"key": "B", "en": "The employees intend to cross the ranks and gaps between them and their bosses in one evening. But such differences are actually what the bosses have tried to establish through years-long efforts.", "zh": "员工打算一晚跨越与上司之间的等级和隔阂，而这些差别本是老板经年努力建立的。"}, {"key": "C", "en": "In one evening, the employees use scissors to cut apart the official organizational charts and written procedures on the wall. The boss has spent years carefully decorating the office with those papers.", "zh": "员工只用一个晚上就用剪刀把墙上的组织架构图和书面规章剪碎了。老板多年来一直精心用这些文件装饰办公室。"}, {"key": "D", "en": "Throughout the evening, the employees strictly respect every management level and formal rule set by the company. They avoid bothering the boss with any requests so that his hard work is preserved.", "zh": "整个晚上，员工都严格遵守公司设定的每一级管理层级和正式规则。他们避免向老板提任何请求，以维护他的辛勤成果。"}], "answer": "B", "doc_answer_en": "The employees intend to cross the ranks and gaps between them and their bosses in one evening. But such differences are actually what the bosses have tried to establish through years-long efforts.", "doc_answer_zh": "员工打算一晚跨越与上司之间的等级和隔阂，而这些差别本是老板经年努力建立的。", "explanation": "A 偷换主语且立场写反，老板设立层级是为了躲避纠缠而非废除层级；C 将 cut through（突破/绕过）荒谬直译成“用剪刀剪碎图表”；D 结果写反，原句写员工突破关卡纠缠老板，而非严格守规。", "lock_option_order": false}, {"id": "u1_p_09", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 9, "source_page": 27, "source_refs": ["15.01 / p.10"], "question_type": "句子改写", "focus_phrases": "pull a fast one on someone", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "Here is where the company has pulled a fast one on its employees.", "source_zh": "公司恰恰在这儿给员工下了个套。", "options": [{"key": "A", "en": "As a matter of fact, the company has cheated its employees.", "zh": "事实上，公司欺骗了自己的员工。"}, {"key": "B", "en": "At this point, the company has run much faster than its employees.", "zh": "在这一点上，公司跑得比自己的员工快得多。"}, {"key": "C", "en": "In this respect, the company has generously rewarded its loyal employees.", "zh": "在这方面，公司慷慨地奖赏了忠实的员工。"}, {"key": "D", "en": "In fact, the employees have cleverly tricked their own company here.", "zh": "事实上，员工们在这里巧妙地欺骗了自己的公司。"}], "answer": "A", "doc_answer_en": "As a matter of fact, the company has cheated its employees.", "doc_answer_zh": "事实上，公司欺骗了自己的员工。", "explanation": "B 将习语 pull a fast one on（耍花招骗人）荒谬直译成“跑得更快”；C 态度写反，把欺骗曲解为慷慨奖赏；D 偷换施受对象，原句是公司给员工下套，而非员工骗公司。", "lock_option_order": false}, {"id": "u1_p_10", "section": "u1_paraphrase", "kind": "paraphrase", "unit": 1, "unit_title": "Party Politics", "number": 10, "source_page": 27, "source_refs": ["25.01 / p.16", "25.02 / p.16"], "question_type": "句子改写", "focus_phrases": "plant themselves / grabbing / get away", "stem_en": "Choose the most appropriate paraphrase of the following sentence:", "stem_zh": "请选出下列英文原句最恰当的改写（Paraphrase）：", "source_en": "At the end, there is another receiving line. That is, the bosses plant themselves conspicuously by the exit, grabbing the hand of anyone trying to get away and thanking him for coming.", "source_zh": "聚会结束时，还要再排一次“迎宾队列”——这回是为了送客。也就是说，老板们在出口显眼处一站，谁想溜走，就一把握住谁的手，感谢他前来赴会。", "options": [{"key": "A", "en": "At the end of the party, the bosses place potted plants neatly beside the exit door and ask every departing employee to water them before leaving the building.", "zh": "聚会结束时，老板们在出口旁整齐摆上盆栽植物，并让每位离开的员工在走出大楼前给植物浇水。"}, {"key": "B", "en": "Before the office party even ends, the bosses quietly slip out through the back exit to avoid shaking hands with any employees or saying a single word of thanks.", "zh": "在公司聚会还没结束时，老板们就从后门悄悄溜走，避免和任何员工握手或说一句感谢的话。"}, {"key": "C", "en": "At the end of an office party, the bosses will stand by the door and try to greet every guest to express thanks for his or her presence in the party.", "zh": "聚会结束时，老板们会站在门口，想和每位客人打招呼并感谢他或她出席。"}, {"key": "D", "en": "At the end of the party, the employees line up by the exit to block their bosses from leaving and demand an apology for holding such a boring gathering.", "zh": "聚会结束时，员工们在出口排成一队拦住老板不让离开，并要求他们为举办如此乏味的聚会道歉。"}], "answer": "C", "doc_answer_en": "At the end of an office party, the bosses will stand by the door and try to greet every guest to express thanks for his or her presence in the party.", "doc_answer_zh": "聚会结束时，老板们会站在门口，想和每位客人打招呼并感谢他或她出席。", "explanation": "A 将 plant themselves（稳稳站定）荒谬直译成“摆盆栽并浇水”；B 时间与行为写反，原句是散场时老板守在出口致谢，并非提前溜走；D 偷换主客且无中生有，把老板送客道谢曲解成员工堵门要道歉。", "lock_option_order": false}, {"id": "u2_r_01", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 1, "source_page": 47, "source_refs": ["1.05 / p.28"], "question_type": "段落作用", "stem_en": "In the first paragraph, the author presents ________.", "stem_zh": "作者在第一段中展示了什么？", "options": [{"key": "A", "en": "the common features of singles", "zh": "单身者的共同特点"}, {"key": "B", "en": "a scenario of traditional singles-types", "zh": "一组传统单身者的典型形象"}, {"key": "C", "en": "antisocial singles living at the margins of society", "zh": "生活在社会边缘、不愿与人交往的单身者"}, {"key": "D", "en": "the pitiful aspects of new singles in the modern world", "zh": "现代社会中新单身一族令人同情的一面"}], "answer": "B", "evidence": "long a stock figure in stories, songs and personal ads … traditionally someone at the margins of society", "analysis": "前三个人物是用来唤起读者熟悉的旧形象的。stock figure 指反复出现的典型人物，traditionally 又限定了时代，两者合起来最符合 B。", "distinction": "C 照抄了“社会边缘”，却添上 antisocial。D 把上一代的刻板印象移到了第二段才引出的“新单身一族”身上。", "lock_option_order": false}, {"id": "u2_r_02", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 2, "source_page": 47, "source_refs": ["2.02 / p.29"], "question_type": "词义猜测", "stem_en": "The word “spoils” in Paragraph 2 most probably means “________”.", "stem_zh": "第2段中的 spoils 最可能是什么意思？", "options": [{"key": "A", "en": "damages", "zh": "损害或赔偿金"}, {"key": "B", "en": "overpraise", "zh": "过度赞扬"}, {"key": "C", "en": "loot", "zh": "掠夺来的战利品"}, {"key": "D", "en": "rewards", "zh": "回报，收获"}], "answer": "D", "evidence": "views her independence and her own apartment as the spoils of professional success", "analysis": "把两个宾语代进去看，她因事业有成而能独立生活、拥有自己的公寓。这些都是努力换来的收获，用 rewards 替换后语义自然。", "distinction": "C 是 spoils 在战争或掠夺语境中的常见含义。这里借“战利品”比喻职业成功的成果，选择D。", "lock_option_order": false}, {"id": "u2_r_03", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 3, "source_page": 48, "source_refs": ["5.01 / p.32", "5.02 / p.32"], "question_type": "因果关系", "stem_en": "The increasing trend towards living alone in Northern European countries largely results from ________.", "stem_zh": "北欧国家的独居趋势日益明显，主要原因是什么？", "options": [{"key": "A", "en": "the deep understanding that human beings are all ultimately alone", "zh": "人们深刻认识到每个人归根到底都是独自一人"}, {"key": "B", "en": "Europe’s booming economy and the shift to individualistic capitalism", "zh": "欧洲经济的繁荣以及向强调个人主义的资本主义转变"}, {"key": "C", "en": "people’s yearning for escape zones and solitude", "zh": "人们渴望拥有自己的清静空间、享受独处"}, {"key": "D", "en": "the springing up of luxury complexes", "zh": "高档住宅区大量涌现"}], "answer": "B", "evidence": "Europe’s new economic climate has largely fostered the trend toward independence. … more individualistic climate of American-style capitalism", "analysis": "第5段先概括新经济环境的推动作用，再说明人们既有财力独居，也希望自主安排生活。B 同时涵盖经济条件和价值取向。", "distinction": "C 只说个人愿望。第10段写大量单身者带来住房需求，D 主要是趋势形成后的市场反应，因果方向反了。", "lock_option_order": false}, {"id": "u2_r_04", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 4, "source_page": 48, "source_refs": ["7.05 / p.34", "7.06 / p.34"], "question_type": "细节推断", "stem_en": "In the passage, it is stated that hardworking singles ________.", "stem_zh": "文中说，忙于工作的单身人士有什么特点？", "options": [{"key": "A", "en": "are so busy that they will stay single the rest of their lives", "zh": "忙到会终身单身"}, {"key": "B", "en": "view married life as dreary and boring", "zh": "认为婚姻生活沉闷乏味"}, {"key": "C", "en": "will get married after they have made their family plans", "zh": "会在制订好家庭计划后结婚"}, {"key": "D", "en": "have high expectations in terms of would-be spouses", "zh": "对未来配偶的要求很高"}], "answer": "D", "evidence": "Only an Ideal Woman could make him change his lifestyle … people expect more and more of mates", "analysis": "作曲家说只有理想伴侣才能让自己改变生活方式，随后社会学家概括为对伴侣的期望越来越高。mates 在选项中换成了 would-be spouses。", "distinction": "A 把“没有多少时间经营感情”推成“终身不婚”。B 把一位受访者对中产阶级生活的评价扩展成了所有人的婚姻观。", "lock_option_order": false}, {"id": "u2_r_05", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 5, "source_page": 49, "source_refs": ["11.04 / p.38", "11.06 / p.38"], "question_type": "反向选择", "stem_en": "According to the passage, which of the following is NOT a symptom of female singles?", "stem_zh": "根据课文，下列哪一项不属于文中描写的单身女性的特点？", "options": [{"key": "A", "en": "Female singles are more sociable and maintain relationships with their single friends.", "zh": "单身女性更爱交际，也与单身朋友保持联系。"}, {"key": "B", "en": "Female singles take advantage of restaurants, gyms, and latte bars as part of their social lives.", "zh": "单身女性把餐馆、健身房和咖啡馆当作社交场所。"}, {"key": "C", "en": "Female singles tend to stay at home watching videos and drinking beer.", "zh": "单身女性往往待在家里看录像、喝啤酒。"}, {"key": "D", "en": "Female singles want sexual equality.", "zh": "单身女性希望男女平等。"}], "answer": "C", "evidence": "By contrast, the bachelor tends to stay in. … They really do watch videos and drink beer.", "analysis": "题干要求找出不符合的选项。By contrast 把对象从单身女性转到单身男性，后面的 They 也指男性。C 把男性的行为移给了女性。", "distinction": "扫描页在 A 旁有手写标记，但第11段第2句支持 A，第3句支持 B，第9段谈到 D。依正文和所给答案选 C。", "lock_option_order": false}, {"id": "u2_r_06", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 6, "source_page": 49, "source_refs": ["12.03 / p.39", "12.05 / p.39"], "question_type": "原因定位", "stem_en": "According to the passage, those singles in New Economy careers view their home as a refuge from work because ________.", "stem_zh": "文中从事新经济行业的单身人士为什么把家当作躲开工作纷扰的避风港？", "options": [{"key": "A", "en": "they need peace and quiet", "zh": "他们需要清静"}, {"key": "B", "en": "they hate social life", "zh": "他们讨厌社交生活"}, {"key": "C", "en": "they prefer self-determined lives", "zh": "他们更喜欢自主安排生活"}, {"key": "D", "en": "they have no time for relationships", "zh": "他们没有时间经营感情"}], "answer": "A", "evidence": "The last thing I want to do when I come home is communicate. … The peace and quiet is such a luxury", "analysis": "一位受访者工作时不断与人沟通，回家后最想安静下来。另一位把清静形容为难得的享受。两人的例子共同支持 A。", "distinction": "B 把“下班后暂时不想交际”说成“讨厌社交”。C、D 是文中其他地方讨论的独居原因，缺少与 refuge from work 的直接联系。", "lock_option_order": false}, {"id": "u2_r_07", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 7, "source_page": 50, "source_refs": ["13.04 / p.40", "13.05 / p.40"], "question_type": "对象辨析", "stem_en": "Why do some remarried couples opt for separate residences?", "stem_zh": "为什么有些再婚伴侣选择分开居住？", "options": [{"key": "A", "en": "They want to have their own romantic lives.", "zh": "他们想各自拥有独立的恋爱生活。"}, {"key": "B", "en": "They work in different cities and countries.", "zh": "他们在不同的城市和国家工作。"}, {"key": "C", "en": "They want to live apart in peace.", "zh": "他们希望分开住，彼此都过得安宁。"}, {"key": "D", "en": "They prefer weekend meetings.", "zh": "他们更喜欢周末见面。"}], "answer": "C", "evidence": "opting to live apart in peace rather than together in stress … set ways and long personal histories", "analysis": "第13段先写夫妻因家务琐事争吵，再写晚年重新结伴的人各有习惯与牵挂。钢琴和照片该留谁的？分开住可以减少摩擦，所以选 C。", "distinction": "B、D 都来自前面异地工作的例子。作者随后谈到另一类伴侣，题干中的 remarried 是切换对象的提示。", "lock_option_order": false}, {"id": "u2_r_08", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 8, "source_page": 50, "source_refs": ["14.02 / p.41", "14.03 / p.41"], "question_type": "时间与对象", "stem_en": "From the passage, we learn that ________.", "stem_zh": "根据课文，我们可以得知什么？", "options": [{"key": "A", "en": "high earning singles are widowed senior citizens", "zh": "高收入单身者是丧偶老人"}, {"key": "B", "en": "families prefer ready-made convenience foods to home-cooked food", "zh": "家庭更喜欢现成的方便食品，而不爱家常饭菜"}, {"key": "C", "en": "couples with 2–3 children used to be the focus of ad executives", "zh": "有两三个孩子的夫妇曾是广告业主管关注的重点"}, {"key": "D", "en": "satisfactory sex can be produced by living alone", "zh": "独居能带来令人满意的性生活"}], "answer": "C", "evidence": "In the past, the holy grail for advertisers was the couple with 2–3 children. … No longer, argues Scase.", "analysis": "in the past 对应 used to，the holy grail 表示最想争取的对象。第14段说广告商过去看重有两三个孩子的夫妇，后来转而重视高收入单身者。", "distinction": "A 混合新旧两代独居者。B 从方便食品销量推断所有家庭的偏好，依据不足。第16段的 not necessarily 也排除了 D 的因果概括。", "lock_option_order": false}, {"id": "u2_r_09", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 9, "source_page": 51, "source_refs": ["17.04 / p.44", "18.01 / p.45"], "question_type": "解决办法", "stem_en": "What is the Swedish method for overcoming problems faced by singles and couples in the second half of their lives?", "stem_zh": "瑞典用什么办法应对单身人士和伴侣在人生后半程面临的问题？", "options": [{"key": "A", "en": "Co-housing projects have been designed and group homes built.", "zh": "设计合作居住项目，兴建集体住宅。"}, {"key": "B", "en": "Homes like college dorms have been built.", "zh": "建造大学宿舍式的住宅。"}, {"key": "C", "en": "The government has built luxury complexes with tiny flats, gyms, latte bars, etc.", "zh": "政府兴建配有小公寓、健身房、咖啡馆等设施的高档住宅区。"}, {"key": "D", "en": "They are provided with ready-made convenience foods.", "zh": "向他们提供现成的方便食品。"}], "answer": "A", "evidence": "about 50 co-housing projects … The fusion of independence and community for older people has proved popular", "analysis": "第17段明确写出 co-housing projects 和一处 group home。第18段归纳其好处，老年人既能保持独立，也能享受社区生活。", "distinction": "B 借用了大学宿舍的比喻，原文比较的是气氛。C 把伦敦年轻专业人士的住房例子移到瑞典，D 则混入了消费话题。", "lock_option_order": false}, {"id": "u2_r_10", "section": "u2_reading", "kind": "reading", "unit": 2, "unit_title": "The New Singles", "number": 10, "source_page": 51, "source_refs": ["3.08 / p.30", "16.02 / p.43", "17.04 / p.44"], "question_type": "写作态度", "stem_en": "In what manner does the author describe the new singles?", "stem_zh": "作者以怎样的方式描写新单身一族？", "options": [{"key": "A", "en": "Critically.", "zh": "持批评态度。"}, {"key": "B", "en": "Sympathetically.", "zh": "怀着同情。"}, {"key": "C", "en": "Sarcastically.", "zh": "用讽刺的口吻。"}, {"key": "D", "en": "Factually.", "zh": "以事实为依据，如实叙述。"}], "answer": "D", "evidence": "INSEE, France’s National Institute of Statistics, reports … A recent Dutch study … In Sweden, groups of individuals", "analysis": "文章既引用统计资料和研究，也采访银行家、作曲家等当事人。作者同时写到独居的自由与晚年的困难，全文主要用事实呈现现象。", "distinction": "开头的幽默不等于通篇讽刺，故 C 不妥。A 和 B 都把一部分材料的感情色彩当成了整篇报道的立场。", "lock_option_order": false}, {"id": "u3_r_01", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 1, "source_page": 66, "source_refs": ["4.01 / p.54"], "question_type": "篇章主旨", "stem_en": "Recent medical advances have ________.", "stem_zh": "近来的医学进步带来了什么结果？", "options": [{"key": "A", "en": "left many accident victims without the ability to receive insurance benefits", "zh": "使许多事故受害者无法获得保险赔付"}, {"key": "B", "en": "forced a debate over whether survival or quality of life is the paramount goal of medicine", "zh": "引发了有关医学首要目标是维持生存还是保障生活质量的争论"}, {"key": "C", "en": "made ethical decisions much easier for doctors because of the intervention of the courts", "zh": "由于法院介入，使医生更容易作出伦理决定"}, {"key": "D", "en": "none of the above", "zh": "以上都不对"}], "answer": "B", "evidence": "a heated debate … whether survival or quality of life is the paramount goal of medicine", "analysis": "开篇把现代医学称为双刃剑，第4段点明争论的两个目标。B 保留了 survival 和 quality of life 的对举，也准确解释了 paramount。", "distinction": "A 所说的保险赔付没有出现。第6段说医生、家属甚至法院都不得不作出艰难抉择，C 将难度的变化说反了。", "lock_option_order": true}, {"id": "u3_r_02", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 2, "source_page": 66, "source_refs": ["6.02 / p.55"], "question_type": "并列范围", "stem_en": "Difficult ethical questions often arise ________.", "stem_zh": "棘手的伦理问题往往在什么时候出现？", "options": [{"key": "A", "en": "at the end of life for the dying patient", "zh": "临终患者走到生命尽头时"}, {"key": "B", "en": "during the beginning of life for the newborn infant", "zh": "新生儿刚开始生命历程时"}, {"key": "C", "en": "both A and B", "zh": "A、B 两种情况都有"}, {"key": "D", "en": "neither A nor B", "zh": "A、B 两种情况都没有"}], "answer": "C", "evidence": "at the two extremes of life … at the beginning for the very sick newborn and at the end for the dying patient", "analysis": "two extremes 统领两端，破折号后逐一解释。A 对应生命末期，B 对应生命开端，合起来才覆盖原文。课文具体指病情危重的新生儿。", "distinction": "选项把两个阶段的顺序倒了过来。A 和 B 各自只覆盖一端，不要读到一个熟悉的短语就停下。", "lock_option_order": true}, {"id": "u3_r_03", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 3, "source_page": 67, "source_refs": ["8.02 / p.56"], "question_type": "频率", "stem_en": "In intensive-care units, it is common to find decisions regarding life-sustaining care made ________.", "stem_zh": "在重症监护病房里，通常以怎样的频率就维持生命的医疗照护作出决定？", "options": [{"key": "A", "en": "three times a year", "zh": "每年三次"}, {"key": "B", "en": "three times a month", "zh": "每月三次"}, {"key": "C", "en": "three times a week", "zh": "每周三次"}, {"key": "D", "en": "three times a day", "zh": "每天三次"}], "answer": "C", "evidence": "decisions regarding life-sustaining care are made about three times a week", "analysis": "原句直接给出 about three times a week，即大约每周三次。问的是作出决定的频率，选择 C。", "distinction": "四项都含 three times，真正需要核对的是时间单位 week。上句的20%则是涉及伦理抉择的病例比例。", "lock_option_order": false}, {"id": "u3_r_04", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 4, "source_page": 67, "source_refs": ["9.03 / p.56"], "question_type": "定义", "stem_en": "The majority of the states in America have passed laws that now define the time of death as the moment when ________.", "stem_zh": "按课文所述，美国多数州通过的法律将哪一时刻界定为死亡时间？", "options": [{"key": "A", "en": "a patient breathes his “last gasp”", "zh": "患者咽下“最后一口气”时"}, {"key": "B", "en": "the whole brain ceases to function", "zh": "全脑功能停止时"}, {"key": "C", "en": "the heart stops", "zh": "心脏停止跳动时"}, {"key": "D", "en": "both the brain and the heart cease to function", "zh": "脑和心脏功能都停止时"}], "answer": "B", "evidence": "brain-death statutes that identify death as when the whole brain ceases to function", "analysis": "原文先讲传统标志的局限，再交代文中所述法规采用的判据。whole 限定 brain，B 与定义完全对应。", "distinction": "A、C 是前句提到的旧标志。D 在全脑功能停止以外又加上心脏停跳这一条件，超出了文中定义。", "lock_option_order": false}, {"id": "u3_r_05", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 5, "source_page": 68, "source_refs": ["13.01 / p.59", "13.02 / p.59"], "question_type": "事例推断", "stem_en": "Woodrow Wilson Collums killed his older brother Jim because ________.", "stem_zh": "伍德罗·威尔逊·科勒姆斯为什么结束了哥哥吉姆的生命？", "options": [{"key": "A", "en": "Jim’s wife asked him to do so", "zh": "吉姆的妻子要求他这样做"}, {"key": "B", "en": "he was habitually mistreated by Jim and hated him", "zh": "他常受吉姆虐待，因此憎恨吉姆"}, {"key": "C", "en": "Jim laid a “living will” and asked Woodrow to do so", "zh": "吉姆立下“生前预嘱”，要求伍德罗这样做"}, {"key": "D", "en": "he couldn’t put up with the agony of watching Jim dying painfully", "zh": "他无法忍受眼看着吉姆痛苦地走向死亡的煎熬"}], "answer": "D", "evidence": "the agony of watching high-technology dying is too great … the mercy killing of his older brother Jim", "analysis": "第13段先说有些人承受不了目睹他人痛苦离世的煎熬，接着举了这对兄弟的例子。D 正好解释了例子与段首概括的关系。", "distinction": "A 把妻子事后的理解改成事前的要求。C 将第10段谈到的预嘱套入这个个案，文中没有说吉姆留下了这种指示。", "lock_option_order": false}, {"id": "u3_r_06", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 6, "source_page": 68, "source_refs": ["15.01 / p.60", "15.02 / p.60"], "question_type": "细节", "stem_en": "One of the problems with the great progress medicine has made in saving the lives of newborn babies is that many ________.", "stem_zh": "医学在挽救新生儿生命方面取得了很大进步，随之出现的一个问题是，许多获救的婴儿会怎样？", "options": [{"key": "A", "en": "waste great amounts of medical resources", "zh": "浪费大量医疗资源"}, {"key": "B", "en": "never grow to a normal size or weight", "zh": "身高或体重始终无法达到正常水平"}, {"key": "C", "en": "must be kept completely apart from their families and other babies", "zh": "必须与家人和其他婴儿完全隔离"}, {"key": "D", "en": "have permanent physical and mental handicaps", "zh": "留有永久性的身体和智力障碍"}], "answer": "D", "evidence": "survival has come at a price … A significant number emerge with permanent physical and mental handicaps.", "analysis": "第14段讲存活率提高，第15段的 Yet 转到存活的代价。第二句具体说明了这种代价，permanent 对应 D 中的“永久性”。", "distinction": "B 把第14段中的低出生体重偷换成日后无法正常生长。A 借用了后文资源分配的话题，偏离本段。", "lock_option_order": false}, {"id": "u3_r_07", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 7, "source_page": 69, "source_refs": ["7.03 / p.55", "21.03 / p.63"], "question_type": "机构与职能", "stem_en": "The decision of whether or not to let a patient die ________.", "stem_zh": "关于是否让患者离世的决定，文中描述的处理方式是什么？", "options": [{"key": "A", "en": "is now a completely private matter between the doctor and his or her patient", "zh": "如今完全是医生和患者之间的私事"}, {"key": "B", "en": "is always resolved to the benefit of the patient", "zh": "总能以对患者有利的方式解决"}, {"key": "C", "en": "is frequently made by committees", "zh": "经常由委员会作出"}, {"key": "D", "en": "is often ruled by the court", "zh": "经常由法院裁决"}], "answer": "C", "evidence": "a special ethics committee to resolve difficult cases … More recently, these actions are resolved by committees.", "analysis": "第7段说明专门的伦理委员会会处理疑难个案，第21段再次写到这类争议由委员会处理。四项中，C 最贴近作者强调的决策变化。", "distinction": "第6段确实提到法院也会参与，但第21段归纳近期做法时点名的是委员会。A 的 completely 和B 的 always 都过于绝对。", "lock_option_order": false}, {"id": "u3_r_08", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 8, "source_page": 69, "source_refs": ["24.02 / p.64"], "question_type": "原因定位", "stem_en": "Some hospitals are now cutting back on certain expensive life-saving treatments, such as heart transplants, because ________.", "stem_zh": "文中有些医院开始缩减心脏移植等昂贵的救命治疗项目，原因是什么？", "options": [{"key": "A", "en": "they are simply too painful", "zh": "这些治疗实在太痛苦"}, {"key": "B", "en": "they are often nightmares for the patient’s family", "zh": "它们常常是患者家属的噩梦"}, {"key": "C", "en": "they are not done properly", "zh": "这些治疗实施得不妥当"}, {"key": "D", "en": "they help very few people", "zh": "它们能惠及的人很少"}], "answer": "D", "evidence": "the high costs of providing such surgery help too few patients", "analysis": "题干已给出 expensive，空格要补的是成本之外的另一面。第24段说明手术花费巨大，却只能帮助极少数患者，too few 正对应 D。", "distinction": "下一句还说烧伤病房的治疗极为有效。项目惠及人数有限，不能由此推断治疗实施不当，故排除 C。", "lock_option_order": false}, {"id": "u3_r_09", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 9, "source_page": 70, "source_refs": ["6.02 / p.55", "9.01 / p.56", "13.02 / p.59"], "question_type": "反向选择", "stem_en": "The article is NOT concerned with ________.", "stem_zh": "文章没有涉及下列哪一项？", "options": [{"key": "A", "en": "drug-addicted patients", "zh": "药物成瘾患者"}, {"key": "B", "en": "moral questions on medicine", "zh": "医学中的道德问题"}, {"key": "C", "en": "the definition of death", "zh": "死亡的定义"}, {"key": "D", "en": "mercy killing", "zh": "以解除痛苦为由结束他人生命"}], "answer": "A", "evidence": "difficult ethical questions … the definition of death … mercy killing", "analysis": "先圈出 NOT，再逐项查证。第6段讨论医学伦理，第9段谈死亡的定义，第13段叙述为使病人解脱而结束其生命的个案。仅 A 没有对应内容。", "distinction": "第20段曾提到吗啡，但那是一起指控中的药物。文章没有把相关患者说成药物成瘾者。", "lock_option_order": false}, {"id": "u3_r_10", "section": "u3_reading", "kind": "reading", "unit": 3, "unit_title": "Doctor’s Dilemma: Treat or Let Die?", "number": 10, "source_page": 70, "source_refs": ["1.02 / p.53", "25.01 / p.64"], "question_type": "文章基调", "stem_en": "The tone of this article can be described as ________.", "stem_zh": "本文的语气可以怎样概括？", "options": [{"key": "A", "en": "sarcastic and pessimistic", "zh": "讽刺而悲观"}, {"key": "B", "en": "emotional and optimistic", "zh": "感情强烈而乐观"}, {"key": "C", "en": "subjective and emotional", "zh": "主观且感情用事"}, {"key": "D", "en": "objective and concerned", "zh": "客观而又充满关切"}], "answer": "D", "evidence": "a double-edged sword … the moral dilemma will continue to grow for doctors and patients alike", "analysis": "作者通过数据、病例和不同当事人的引语呈现争论，体现 objective。首段的“双刃剑”和结尾的伦理困境又显示出 concerned 所指的关切。", "distinction": "第18段母亲的愤怒是人物的情绪。需要区分受访者的语气与作者的整体叙述，不能据此选 C。", "lock_option_order": false}, {"id": "u4_r_01", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 1, "source_page": 84, "source_refs": ["1.02 / p.72", "1.08 / p.73"], "question_type": "细节归纳", "stem_en": "According to the text, spatial consciousness in many Western cultures is based on ________.", "stem_zh": "根据课文，许多西方文化中的空间意识建立在什么基础上？", "options": [{"key": "A", "en": "Greek spatial abstraction", "zh": "希腊式的抽象空间观"}, {"key": "B", "en": "Roman-Latin spatial concreteness", "zh": "罗马—拉丁传统中重具体的空间观"}, {"key": "C", "en": "Orientals’ spatial consciousness", "zh": "东方人的空间意识"}, {"key": "D", "en": "African spatial perception", "zh": "非洲人的空间感知方式"}], "answer": "B", "evidence": "a perception of objects in space … the early Roman-Latin element of spatial consciousness, of concreteness", "analysis": "先找首段中的 objects，再看段末的 concreteness。文中把注重具体物体、形状与大小的感知方式追溯到罗马—拉丁传统，故选 B。", "distinction": "A 也出现在同一段，但 even though 所引出的希腊抽象思维属于让步部分，主句强调的是具体性仍然保留。", "lock_option_order": false}, {"id": "u4_r_02", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 2, "source_page": 84, "source_refs": ["2.05 / p.74", "2.06 / p.74"], "question_type": "概念理解", "stem_en": "“Empty” space in painting is indicative of ________.", "stem_zh": "绘画中的“空白”体现了什么？", "options": [{"key": "A", "en": "the essence of beauty in Japan", "zh": "日本艺术中美的精髓"}, {"key": "B", "en": "Western influence", "zh": "西方的影响"}, {"key": "C", "en": "the perfection of art in the world", "zh": "世界艺术的完美"}, {"key": "D", "en": "the incompleteness of aesthetics in Eastern countries", "zh": "东方国家美学的不完整"}], "answer": "A", "evidence": "that essence of beauty the Japanese call shibumi … A painting that shows everything instead of leaving something unsaid is without shibumi.", "analysis": "第2段把 shibumi 称作美的精髓。画家只用一笔表现天空，留白使观者得以联想。A 准确概括这种审美价值。", "distinction": "D 借用了段末的 incomplete，那里写的是西方观者对画面的感受，不能推成作者对东方美学的评价。", "lock_option_order": false}, {"id": "u4_r_03", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 3, "source_page": 85, "source_refs": ["3.06 / p.75", "3.09 / p.76"], "question_type": "比较推断", "stem_en": "Spatial perception with regard to the arrangement of urban space in different Western cultures varies widely. From the text, it can be inferred that ________.", "stem_zh": "不同西方文化对城市空间布局的看法差别很大。根据课文，可以推断出什么？", "options": [{"key": "A", "en": "the spatial numbering of streets and buildings in America is a superior approach to that adopted in other countries", "zh": "美国给街道和建筑编号的方式优于其他国家的做法"}, {"key": "B", "en": "the layout of space characteristic of French cities is based on the importance of high centralization", "zh": "法国城市特有的空间布局以重视高度集中为基础"}, {"key": "C", "en": "the sprawling of buildings in a city seems to be the result of hopeless management", "zh": "城市建筑无序蔓延似乎是管理不善的结果"}, {"key": "D", "en": "the random design of streets and buildings is a modern notion", "zh": "随意设计街道和建筑是一种现代观念"}], "answer": "B", "evidence": "the main streets radiating from centers … the theme of centralization that characterizes French culture", "analysis": "主要街道由多个中心向外辐射，是城市布局层面的表现。作者又提到政府、教育体系和办公桌的位置，借此说明法国文化重视集中化，故选 B。", "distinction": "A 将“在美国人看来很合理”夸大成普遍优越。C、D 都加入了文中没有论证的规划判断。", "lock_option_order": false}, {"id": "u4_r_04", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 4, "source_page": 85, "source_refs": ["4.13 / p.78", "4.17 / p.78"], "question_type": "事例归纳", "stem_en": "When Western architecture was introduced into Chandigarh, a modern Indian city, families there ________.", "stem_zh": "西式建筑引入印度现代城市昌迪加尔后，当地家庭是怎样做的？", "options": [{"key": "A", "en": "disliked the view and pasted paper over the windows", "zh": "不喜欢窗外的景色，便在窗户上糊纸"}, {"key": "B", "en": "liked the style and moved in", "zh": "喜欢这种风格就搬了进去"}, {"key": "C", "en": "used various methods to adapt to the new apartments, which were of a different cultural style", "zh": "想出各种办法来适应文化风格不同的新公寓"}, {"key": "D", "en": "did not use the dining room to entertain their Western guests", "zh": "不用饭厅招待西方客人"}], "answer": "C", "evidence": "using curtains to separate the men’s and women’s spaces … pasted paper over the windows to recreate the privacy of the traditional courtyard", "analysis": "拉帘子划分活动区、继续在厨房吃饭、给窗户糊纸，都是为了在新公寓中延续原有的生活方式。C 能概括这几件事。", "distinction": "A 的行为正确，动机却错了，住户糊窗是为了隐私。第4段第14句说恰恰在西方客人来访时才使用客餐厅，排除 D。", "lock_option_order": false}, {"id": "u4_r_05", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 5, "source_page": 86, "source_refs": ["5.06 / p.79", "5.07 / p.80"], "question_type": "指代辨析", "stem_en": "Is there a need to indicate that “room” or “north” has a relationship to any other words of space or location, according to the text? This is based on ________.", "stem_zh": "根据课文，是否需要说明“房间”或“北方”与其他空间或地点词之间的关系？这种要求与下列哪一项有关？", "options": [{"key": "A", "en": "the way American people think and do", "zh": "美国人的思维与行为方式"}, {"key": "B", "en": "the manner Indian people accept and have", "zh": "印度人所接受并沿用的方式"}, {"key": "C", "en": "the culture the Hopi people enjoy and practice", "zh": "霍皮人所认同和践行的文化"}, {"key": "D", "en": "the conception anthropologists use and analyze", "zh": "人类学家运用并分析的观念"}], "answer": "C", "evidence": "We do not need to indicate … But in Hopi, locations or regions of space cannot function by themselves in a sentence.", "analysis": "按所给答案选 C。从“需要表明空间关系”理解 This，霍皮语的例子正好符合。文中说，表示地点的词不能独立使用，须借助后缀等表达关系。", "distinction": "题干没有直接点出语言。英语中不必另作说明，霍皮语中才需要。答题时要把第6句和 But in Hopi 后的转折合起来读。", "lock_option_order": false}, {"id": "u4_r_06", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 6, "source_page": 86, "source_refs": ["6.02 / p.81"], "question_type": "并列列举", "stem_en": "Spatial perceptions may be adaptations to specific environments, including ________.", "stem_zh": "空间感知方式可能是适应特定环境的结果。有关环境因素包括哪些？", "options": [{"key": "A", "en": "the amount of distinguishing landmarks in a community", "zh": "社区内明显地标的数量"}, {"key": "B", "en": "the amount of arable land in a country", "zh": "一国可耕地的数量"}, {"key": "C", "en": "the degree of population density in a community", "zh": "社区人口密度的高低"}, {"key": "D", "en": "all of the above", "zh": "以上各项"}], "answer": "D", "evidence": "the degree of population density … the amount of arable land … the amount of distinguishing landmarks in a region", "analysis": "第6段用分号列出人口密度、耕地数量、天然屏障和地标数量。按选项顺序，A 对应第四项，B 对应第二项，C 对应第一项，故选 D。", "distinction": "原文还列有天然屏障。all of the above 只要求 A、B、C 全部成立，无须把课文列举的每一项都写进选项。", "lock_option_order": true}, {"id": "u4_r_07", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 7, "source_page": 87, "source_refs": ["6.03 / p.81", "6.04 / p.81"], "question_type": "环境与用途", "stem_en": "The Eskimos’ spatial perception is highly developed because of ________.", "stem_zh": "按文中所举的例子，爱斯基摩人的空间感知能力为什么很发达？", "options": [{"key": "A", "en": "the necessity that they hunt far from home", "zh": "他们必须远离住处打猎"}, {"key": "B", "en": "their hunting skills", "zh": "他们的狩猎技巧"}, {"key": "C", "en": "their vast-flood-plain environment", "zh": "他们所处的辽阔洪泛平原环境"}, {"key": "D", "en": "their surroundings, which are characterized by few visible landmarks", "zh": "他们生活的环境中很少能见到地标"}], "answer": "D", "evidence": "a vast snow plain with few landmarks visible for most of the year … hunting far from home", "analysis": "本段以环境适应为话题，例子中的雪原一年中大部分时间都鲜有可见地标，因此特别需要辨别细小的空间差异。D 概括了环境特征。", "distinction": "A 是这种能力派上用场的情境。C 把 snow plain 换成 flood plain。正文写的是部分族群，理解时应保留 some 的范围。", "lock_option_order": false}, {"id": "u4_r_08", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 8, "source_page": 87, "source_refs": ["7.02 / p.82", "7.04 / p.82"], "question_type": "情境应用", "stem_en": "“Personal space” may create cultural conflicts, especially if ________.", "stem_zh": "“个人空间”可能引发文化冲突，尤其是出现下列哪种情形时？", "options": [{"key": "A", "en": "North Americans do not have a certain amount of space between themselves", "zh": "北美人彼此之间没有保持一定距离"}, {"key": "B", "en": "Arab people are close to each other", "zh": "阿拉伯人彼此靠得很近"}, {"key": "C", "en": "Latin Americans talk to one another closely", "zh": "拉丁美洲人彼此靠近交谈"}, {"key": "D", "en": "Arab people and Latin Americans, when expressing a warm welcome to their North American friends, come too close", "zh": "阿拉伯人和拉丁美洲人热情欢迎北美朋友时，靠北美朋友太近"}], "answer": "D", "evidence": "about four feet of space … People from different cultures, therefore, may unconsciously infringe on each other’s sense of space.", "analysis": "同样是靠近，一方可能想表达友好，另一方却觉得私人空间受到侵犯。D 既有不同文化背景的双方，又有对舒适距离的不同理解。", "distinction": "A 可能使人感到拥挤，却没有表现跨文化差异。B、C 都只写同一文化群体内部的交往，缺少冲突双方。", "lock_option_order": false}, {"id": "u4_r_09", "section": "u4_reading", "kind": "reading", "unit": 4, "unit_title": "The Cultural Patterning of Space", "number": 9, "source_page": 88, "source_refs": ["2.01 / p.73", "3.02 / p.75", "4.04 / p.77"], "question_type": "篇章结构", "stem_en": "The writing style of this text can be described as ________.", "stem_zh": "本文主要采用了怎样的写作手法？", "options": [{"key": "A", "en": "dividing and classifying", "zh": "划分与分类"}, {"key": "B", "en": "comparing and contrasting", "zh": "比较与对照"}, {"key": "C", "en": "defining and explaining", "zh": "定义与解释"}, {"key": "D", "en": "analyzing and argumentative", "zh": "分析与论证"}], "answer": "B", "evidence": "developed in the opposite direction … in different Western cultures … In contrast, in Japan", "analysis": "作者对照罗马和希腊的思维方式、美国和法国的街道、日本和美国的房间用途，最后又比较不同文化的交往距离。贯穿全文的是 B。", "distinction": "C 可以描述作者讲解 shibumi 等局部概念的方式。判断全文的写法，要找跨越多个段落、反复出现的组织方式。", "lock_option_order": false}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "reading_b_quiz_state_v1";
+  var DISPLAY_LETTERS = ["A", "B", "C", "D", "E"];
+  var SHORT_SEC = {
+    u1_reading: "Unit 1 阅读",
+    u1_paraphrase: "Unit 1 Paraphrase",
+    u2_reading: "Unit 2",
+    u3_reading: "Unit 3",
+    u4_reading: "Unit 4"
+  };
+
+  var rawEl = document.getElementById("quiz-data");
+  var DATA = JSON.parse(rawEl.textContent);
+  var QUESTIONS = DATA.questions || [];
+  var SECTIONS = DATA.meta && DATA.meta.sections ? DATA.meta.sections : [];
+
+  var state = {
+    activeTab: "all",
+    showZh: false,
+    shuffle: false,
+    showSummary: false,
+    answers: {},      // qid -> { selectedOrigKey: "A", isCorrect: true }
+    shuffleMaps: {}   // qid -> array of original option indices
+  };
+
+  var resetConfirmTimer = null;
+
+  function loadState() {
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      var parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") {
+        if (parsed.answers && typeof parsed.answers === "object") {
+          state.answers = parsed.answers;
+        }
+        if (typeof parsed.showZh === "boolean") state.showZh = parsed.showZh;
+        if (typeof parsed.shuffle === "boolean") state.shuffle = parsed.shuffle;
+      }
+    } catch (_e) {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        answers: state.answers,
+        showZh: state.showZh,
+        shuffle: state.shuffle
+      }));
+    } catch (_e) {
+      // Ignore storage errors
+    }
+  }
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function ensureShuffleMaps() {
+    QUESTIONS.forEach(function (q) {
+      if (q.lock_option_order) {
+        state.shuffleMaps[q.id] = q.options.map(function (_, i) { return i; });
+      } else if (!state.shuffleMaps[q.id] || state.shuffleMaps[q.id].length !== q.options.length) {
+        state.shuffleMaps[q.id] = shuffleArray(q.options.map(function (_, i) { return i; }));
+      }
+    });
+  }
+
+  function getDisplayOptions(q) {
+    var useShuffle = state.shuffle && !q.lock_option_order;
+    var order;
+    if (useShuffle) {
+      ensureShuffleMaps();
+      order = state.shuffleMaps[q.id];
+    } else {
+      order = q.options.map(function (_, i) { return i; });
+    }
+    return order.map(function (origIdx, dispIdx) {
+      var opt = q.options[origIdx];
+      return {
+        displayKey: DISPLAY_LETTERS[dispIdx],
+        origKey: opt.key,
+        en: opt.en,
+        zh: opt.zh
+      };
+    });
+  }
+
+  function getWrongQuestions() {
+    return QUESTIONS.filter(function (q) {
+      var a = state.answers[q.id];
+      return a && !a.isCorrect;
+    });
+  }
+
+  function getFilteredQuestions() {
+    if (state.activeTab === "all") return QUESTIONS;
+    if (state.activeTab === "wrong") return getWrongQuestions();
+    return QUESTIONS.filter(function (q) { return q.section === state.activeTab; });
+  }
+
+  function computeStats(list) {
+    var answered = 0, correct = 0, wrong = 0;
+    list.forEach(function (q) {
+      var a = state.answers[q.id];
+      if (a) {
+        answered++;
+        if (a.isCorrect) correct++;
+        else wrong++;
+      }
+    });
+    var acc = answered > 0 ? Math.round((correct / answered) * 1000) / 10 : null;
+    return { total: list.length, answered: answered, correct: correct, wrong: wrong, acc: acc };
+  }
+
+  function renderHeader() {
+    var overall = computeStats(QUESTIONS);
+    document.getElementById("stat-answered").textContent = String(overall.answered);
+    document.getElementById("stat-correct").textContent = String(overall.correct);
+    document.getElementById("stat-wrong").textContent = String(overall.wrong);
+    document.getElementById("stat-acc").textContent = overall.acc === null ? "–" : overall.acc + "%";
+    document.getElementById("progress-fill").style.width = ((overall.answered / QUESTIONS.length) * 100).toFixed(1) + "%";
+
+    var tabsRow = document.getElementById("tabs-row");
+    var wrongCount = overall.wrong;
+    var tabs = [
+      { id: "all", label: "全部 49 题", count: null, wrong: false },
+      { id: "u1_reading", label: "Unit 1 阅读", count: 10, wrong: false },
+      { id: "u1_paraphrase", label: "Unit 1 Paraphrase", count: 10, wrong: false },
+      { id: "u2_reading", label: "Unit 2", count: 10, wrong: false },
+      { id: "u3_reading", label: "Unit 3", count: 10, wrong: false },
+      { id: "u4_reading", label: "Unit 4", count: 9, wrong: false },
+      { id: "wrong", label: "只看错题", count: wrongCount, wrong: true }
+    ];
+
+    tabsRow.innerHTML = tabs.map(function (t) {
+      var cls = "tab-btn" + (state.activeTab === t.id ? " active" : "") + (t.wrong ? " tab-wrong" : "");
+      var countHtml = t.count === null ? "" : '<span class="tab-count">(' + t.count + ')</span>';
+      return '<button type="button" role="tab" class="' + cls + '" data-tab="' + t.id + '">' + escHtml(t.label) + countHtml + '</button>';
+    }).join("");
+
+    var btnZh = document.getElementById("btn-toggle-zh");
+    btnZh.textContent = state.showZh ? "隐藏中文辅助" : "显示中文辅助";
+    btnZh.classList.toggle("on", state.showZh);
+
+    var btnShuf = document.getElementById("btn-toggle-shuffle");
+    btnShuf.textContent = state.shuffle ? "已打乱选项顺序（点击恢复）" : "打乱选项顺序（防背字母）";
+    btnShuf.classList.toggle("on", state.shuffle);
+
+    var btnSum = document.getElementById("btn-toggle-summary");
+    btnSum.classList.toggle("on", state.showSummary);
+    document.getElementById("summary-panel").classList.toggle("open", state.showSummary);
+
+    renderSummaryTable(overall);
+  }
+
+  function renderSummaryTable(overall) {
+    var tbody = document.getElementById("summary-tbody");
+    var rows = SECTIONS.map(function (sec) {
+      var list = QUESTIONS.filter(function (q) { return q.section === sec.id; });
+      var st = computeStats(list);
+      return "<tr><td>" + escHtml(sec.label) + "</td><td>" + st.total + "</td><td>" + st.answered + "</td><td>" + st.correct + "</td><td>" + st.wrong + "</td><td>" + (st.acc === null ? "–" : st.acc + "%") + "</td></tr>";
+    });
+    rows.push("<tr><td>合计</td><td>" + overall.total + "</td><td>" + overall.answered + "</td><td>" + overall.correct + "</td><td>" + overall.wrong + "</td><td>" + (overall.acc === null ? "–" : overall.acc + "%") + "</td></tr>");
+    tbody.innerHTML = rows.join("");
+  }
+
+  function buildExplanationHtml(q, displayOpts) {
+    var ansDisplayOpt = displayOpts.find(function (o) { return o.origKey === q.answer; });
+    var ansDisplayLetter = ansDisplayOpt ? ansDisplayOpt.displayKey : q.answer;
+    var isShuffledDiff = state.shuffle && !q.lock_option_order && ansDisplayLetter !== q.answer;
+    var ansLabel = "答案 " + ansDisplayLetter + (isShuffledDiff ? "（原卷 " + q.answer + " 项）" : "");
+    var refText = (q.source_refs && q.source_refs.length) ? q.source_refs.join(" · ") : ("p." + q.source_page);
+
+    if (q.kind === "reading") {
+      return (
+        '<div class="exp-box">' +
+          '<div class="exp-header">' +
+            '<span class="exp-ans">' + escHtml(ansLabel) + '</span>' +
+            '<span class="exp-chip">' + escHtml(q.question_type || "阅读理解") + '</span>' +
+            '<span class="exp-chip">原文 ' + escHtml(refText) + '</span>' +
+          '</div>' +
+          '<div class="exp-row"><div class="exp-label">原文依据</div><div class="exp-text evidence">' + escHtml(q.evidence) + '</div></div>' +
+          '<div class="exp-row"><div class="exp-label">解析</div><div class="exp-text">' + escHtml(q.analysis) + '</div></div>' +
+          '<div class="exp-row"><div class="exp-label">辨析</div><div class="exp-text">' + escHtml(q.distinction) + '</div></div>' +
+        '</div>'
+      );
+    }
+
+    return (
+      '<div class="exp-box">' +
+        '<div class="exp-header">' +
+          '<span class="exp-ans">' + escHtml(ansLabel) + '</span>' +
+          '<span class="exp-chip">重点词组：' + escHtml(q.focus_phrases) + '</span>' +
+          '<span class="exp-chip">原文 ' + escHtml(refText) + '</span>' +
+        '</div>' +
+        '<div class="exp-row"><div class="exp-label para-lb">文档原答</div><div class="exp-text">' + escHtml(q.doc_answer_en) + '</div></div>' +
+        '<div class="exp-row"><div class="exp-label para-lb">原答大意</div><div class="exp-text">' + escHtml(q.doc_answer_zh) + '</div></div>' +
+        '<div class="exp-row"><div class="exp-label para-lb">干扰排雷</div><div class="exp-text">' + escHtml(q.explanation) + '</div></div>' +
+      '</div>'
+    );
+  }
+
+  function renderQuestions() {
+    var container = document.getElementById("quiz-container");
+    var list = getFilteredQuestions();
+    if (list.length === 0) {
+      if (state.activeTab === "wrong") {
+        container.innerHTML = '<div class="empty-state"><strong>暂无错题</strong>当前还没有答错的题目，继续保持！</div>';
+      } else {
+        container.innerHTML = '<div class="empty-state">当前板块暂无题目。</div>';
+      }
+      return;
+    }
+
+    var htmlParts = list.map(function (q) {
+      var rec = state.answers[q.id];
+      var isAnswered = Boolean(rec);
+      var showZhHere = state.showZh || isAnswered;
+      var displayOpts = getDisplayOptions(q);
+
+      var cardCls = "q-card" + (isAnswered ? (rec.isCorrect ? " is-correct" : " is-wrong") : "");
+      var secBadgeCls = q.kind === "paraphrase" ? "badge badge-para" : "badge badge-sec";
+      var numText = (q.number < 10 ? "0" : "") + q.number;
+
+      var statusBadge = "";
+      if (isAnswered) {
+        statusBadge = rec.isCorrect
+          ? '<span class="badge badge-status-ok">回答正确</span>'
+          : '<span class="badge badge-status-bad">回答错误</span>';
+      }
+
+      var lockBadge = (state.shuffle && q.lock_option_order)
+        ? '<span class="badge badge-lock">含复合选项·顺序锁定</span>'
+        : "";
+
+      var retryBtn = isAnswered
+        ? '<button type="button" class="btn-retry" data-retry="' + escHtml(q.id) + '">重做本题</button>'
+        : "";
+
+      var stemHtml = '<p class="stem-en">' + escHtml(q.stem_en) + '</p>';
+      if (q.kind === "paraphrase") {
+        stemHtml +=
+          '<div class="para-quote">' +
+            '<span class="para-focus">Focus: ' + escHtml(q.focus_phrases) + '</span>' +
+            '<p class="para-source-en">' + escHtml(q.source_en) + '</p>' +
+            (showZhHere ? '<p class="para-source-zh">' + escHtml(q.source_zh) + '</p>' : '') +
+          '</div>';
+      } else if (showZhHere) {
+        stemHtml += '<p class="stem-zh">' + escHtml(q.stem_zh) + '</p>';
+      }
+
+      var optsHtml = displayOpts.map(function (opt) {
+        var cls = "opt-btn";
+        var mark = "";
+        if (isAnswered) {
+          if (opt.origKey === q.answer) {
+            cls += " opt-correct";
+            mark = '<span class="opt-mark">正确</span>';
+          } else if (opt.origKey === rec.selectedOrigKey && !rec.isCorrect) {
+            cls += " opt-wrong";
+            mark = '<span class="opt-mark">你的选择</span>';
+          }
+        }
+        var zhSpan = showZhHere ? '<span class="opt-zh">' + escHtml(opt.zh) + '</span>' : "";
+        return (
+          '<button type="button" class="' + cls + '" data-qid="' + escHtml(q.id) + '" data-origkey="' + escHtml(opt.origKey) + '"' + (isAnswered ? " disabled" : "") + '>' +
+            '<span class="opt-letter">' + escHtml(opt.displayKey) + '</span>' +
+            '<span class="opt-content"><span class="opt-en">' + escHtml(opt.en) + '</span>' + zhSpan + '</span>' +
+            mark +
+          '</button>'
+        );
+      }).join("");
+
+      var expHtml = isAnswered ? buildExplanationHtml(q, displayOpts) : "";
+
+      return (
+        '<article class="' + cardCls + '" data-card="' + escHtml(q.id) + '">' +
+          '<div class="q-meta">' +
+            '<div class="q-badges">' +
+              '<span class="badge badge-num">Q' + numText + '</span>' +
+              '<span class="' + secBadgeCls + '">' + escHtml(SHORT_SEC[q.section] || q.section) + '</span>' +
+              lockBadge +
+              statusBadge +
+            '</div>' +
+            '<div class="q-actions">' + retryBtn + '</div>' +
+          '</div>' +
+          stemHtml +
+          '<div class="options-list">' + optsHtml + '</div>' +
+          expHtml +
+        '</article>'
+      );
+    });
+
+    container.innerHTML = htmlParts.join("");
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderQuestions();
+  }
+
+  // Event delegation
+  document.getElementById("tabs-row").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-tab]");
+    if (!btn) return;
+    state.activeTab = btn.getAttribute("data-tab");
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("quiz-container").addEventListener("click", function (ev) {
+    var retryBtn = ev.target.closest("[data-retry]");
+    if (retryBtn) {
+      var rid = retryBtn.getAttribute("data-retry");
+      delete state.answers[rid];
+      saveState();
+      renderAll();
+      return;
+    }
+    var optBtn = ev.target.closest("[data-qid][data-origkey]");
+    if (!optBtn || optBtn.disabled) return;
+    var qid = optBtn.getAttribute("data-qid");
+    var origKey = optBtn.getAttribute("data-origkey");
+    var q = QUESTIONS.find(function (item) { return item.id === qid; });
+    if (!q || state.answers[qid]) return;
+    state.answers[qid] = {
+      selectedOrigKey: origKey,
+      isCorrect: origKey === q.answer
+    };
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("btn-toggle-zh").addEventListener("click", function () {
+    state.showZh = !state.showZh;
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("btn-toggle-shuffle").addEventListener("click", function () {
+    state.shuffle = !state.shuffle;
+    if (state.shuffle) {
+      state.shuffleMaps = {};
+      ensureShuffleMaps();
+    }
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("btn-toggle-summary").addEventListener("click", function () {
+    state.showSummary = !state.showSummary;
+    renderHeader();
+  });
+
+  var btnReset = document.getElementById("btn-reset");
+  btnReset.addEventListener("click", function () {
+    if (!btnReset.classList.contains("confirm-reset")) {
+      btnReset.classList.add("confirm-reset");
+      btnReset.textContent = "再点一次确认重置";
+      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(function () {
+        btnReset.classList.remove("confirm-reset");
+        btnReset.textContent = "重置进度";
+      }, 4000);
+      return;
+    }
+    if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+    btnReset.classList.remove("confirm-reset");
+    btnReset.textContent = "重置进度";
+    state.answers = {};
+    state.shuffleMaps = {};
+    if (state.shuffle) ensureShuffleMaps();
+    saveState();
+    renderAll();
+  });
+
+  // Expose minimal read-only helper for automated tests
+  window.__QUIZ_APP__ = {
+    getTotal: function () { return QUESTIONS.length; },
+    getSectionCounts: function () {
+      var out = {};
+      QUESTIONS.forEach(function (q) { out[q.section] = (out[q.section] || 0) + 1; });
+      return out;
+    },
+    getState: function () { return state; },
+    render: renderAll
+  };
+
+  loadState();
+  if (state.shuffle) ensureShuffleMaps();
+  renderAll();
+})();
+</script>
+</body>
+</html>
