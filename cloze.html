@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>《阅读B》十五选十 · 选词填空离线刷题</title>
+<style>
+  :root {
+    --bg: #F3F6FA;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+    --navy: #1B365D;
+    --navy-soft: #EBF0F7;
+    --indigo: #4338CA;
+    --indigo-soft: #EEF2FF;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --ok-border: #86EFAC;
+    --bad: #BE123C;
+    --bad-bg: #FFE4E6;
+    --bad-border: #FDA4AF;
+    --border: #D8E0EC;
+    --border-strong: #BAC6D8;
+    --text: #0F172A;
+    --text-2: #475569;
+    --text-3: #64748B;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* Top Header */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+  }
+  @media (min-width: 900px) {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 12px 16px 10px;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .brand-pill {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+  .status-chip {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .status-chip strong { color: var(--navy); }
+  .status-chip.weak strong { color: var(--amber); }
+
+  /* Mode Tabs */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 899px) {
+    .mode-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .mode-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-2);
+    border-radius: 9px;
+    padding: 6px 8px;
+    text-align: left;
+    transition: all 0.14s ease;
+    min-width: 0;
+  }
+  .mode-btn:hover {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .mode-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .mode-main {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mode-sub {
+    display: block;
+    font-size: 10.5px;
+    opacity: 0.78;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Control Buttons */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .ctrl-btn.primary {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #FFFFFF;
+  }
+  .ctrl-btn.primary:hover {
+    background: #3730A3;
+    border-color: #3730A3;
+    color: #FFFFFF;
+  }
+  .ctrl-btn.on {
+    background: var(--indigo-soft);
+    border-color: var(--indigo);
+    color: var(--indigo);
+  }
+  .ctrl-btn.warn-on {
+    background: var(--amber-bg);
+    border-color: #F59E0B;
+    color: var(--amber);
+  }
+
+  /* Main Workspace Grid */
+  .workspace {
+    max-width: 1260px;
+    margin: 14px auto 0;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Passage Panel */
+  .passage-col {
+    min-width: 0;
+  }
+  .passage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+  }
+  .passage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .passage-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .passage-tip {
+    font-size: 11.5px;
+    color: var(--text-3);
+    background: var(--surface-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .para-block {
+    margin-bottom: 18px;
+  }
+  .para-block:last-child { margin-bottom: 0; }
+  .para-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 1px 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .para-en {
+    margin: 0;
+    font-size: 15.6px;
+    line-height: 2.02;
+    color: #1E293B;
+    word-wrap: break-word;
+  }
+  .para-zh {
+    margin: 8px 0 0;
+    padding: 9px 12px;
+    background: var(--surface-soft);
+    border-left: 3px solid var(--indigo);
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  /* Inline Cloze Blank Button */
+  .blank-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    vertical-align: baseline;
+    margin: 0 2px;
+    padding: 1px 9px;
+    min-height: 27px;
+    min-width: 78px;
+    justify-content: center;
+    border: 1.5px dashed #94A3B8;
+    border-bottom: 2px solid var(--navy);
+    border-radius: 6px;
+    background: #F8FAFC;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: all 0.14s ease;
+    position: relative;
+  }
+  .blank-btn:hover {
+    background: var(--navy-soft);
+    border-color: var(--navy);
+  }
+  .blank-btn .b-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .blank-btn .b-word {
+    color: var(--indigo);
+    font-weight: 700;
+  }
+  .blank-btn.filled {
+    border-style: solid;
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+  .blank-btn.active {
+    border-style: solid;
+    border-color: var(--indigo);
+    background: #E0E7FF;
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.22);
+  }
+  .blank-btn.graded-ok {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .blank-btn.graded-ok .b-num,
+  .blank-btn.graded-ok .b-word { color: var(--ok); }
+  .blank-btn.graded-bad {
+    border-style: solid;
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+  .blank-btn.graded-bad .b-num,
+  .blank-btn.graded-bad .b-word {
+    color: var(--bad);
+    text-decoration: line-through;
+  }
+  .blank-btn.graded-empty {
+    border-style: solid;
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
+
+  /* Inline Correction Pill Beside Wrong Blank */
+  .fix-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    vertical-align: baseline;
+    margin: 2px 3px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+    color: #9A3412;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .fix-pill strong {
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .fix-pos {
+    font-size: 10.5px;
+    background: #FFEDD5;
+    color: #9A3412;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .fix-colloc {
+    color: #7C2D12;
+    font-style: italic;
+  }
+
+  /* Result Summary Banner */
+  .result-card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 15px 18px;
+    box-shadow: var(--shadow);
+  }
+  .result-card.perfect { border-left-color: var(--ok); }
+  .result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .result-score {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .result-score span { color: var(--indigo); }
+  .result-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .result-item {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .result-item.ri-bad {
+    border-color: var(--bad-border);
+    background: #FFF1F2;
+  }
+  .result-item.ri-ok {
+    border-color: var(--ok-border);
+    background: #F0FDF4;
+  }
+  .ri-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .ri-colloc { color: var(--text-3); font-style: italic; font-size: 11.5px; }
+
+  /* Glossary Collapsible Panel */
+  .glossary-card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .glossary-toggle {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: none;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .glossary-toggle:hover { background: var(--surface-soft); }
+  .glossary-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 14px 18px 18px;
+  }
+  .glossary-body.open { display: block; }
+  .glossary-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .g-para-group { margin-bottom: 16px; }
+  .g-para-group:last-child { margin-bottom: 0; }
+  .g-para-head {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .g-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 6px;
+  }
+  .g-item {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 12px;
+    background: var(--surface-soft);
+    line-height: 1.4;
+  }
+  .g-item.is-weak {
+    border-color: #FCD34D;
+    background: #FFFBEB;
+  }
+  .g-word-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .g-word { font-weight: 700; color: var(--navy); }
+  .g-pos {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    padding: 0 5px;
+    border-radius: 4px;
+  }
+  .g-weak-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-bg);
+    padding: 0 5px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+  .g-meaning { color: var(--text); }
+  .g-colloc { color: var(--text-3); font-style: italic; font-size: 11px; margin-top: 1px; }
+
+  /* Word Bank Dock (Desktop sticky right column) */
+  .bank-dock {
+    position: sticky;
+    top: 138px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .bank-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bank-head-l {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .bank-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .bank-active-hint {
+    font-size: 11.5px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .bank-active-hint strong { color: var(--indigo); }
+  .bank-collapse-btn {
+    display: none;
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--text-2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .word-card {
+    appearance: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text);
+    transition: all 0.12s ease;
+  }
+  .word-card:hover:not(:disabled) {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+  .word-card:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .wc-top {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+  .wc-letter {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .wc-word {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.6px;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .wc-pos {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    padding: 0 4px;
+    border-radius: 4px;
+    line-height: 1.35;
+  }
+  .wc-badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+  .word-card.used {
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+    opacity: 0.6;
+  }
+  .word-card.used .wc-letter,
+  .word-card.used .wc-word {
+    color: #94A3B8;
+    text-decoration: line-through;
+  }
+  .word-card.used:disabled { cursor: default; }
+
+  .bank-actions {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .btn-submit {
+    appearance: none;
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-submit:hover { background: #142947; }
+  .btn-clear-all {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--text-2);
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-clear-all:hover {
+    border-color: var(--bad);
+    color: var(--bad);
+    background: var(--bad-bg);
+  }
+
+  .bank-note {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--text-3);
+    text-align: center;
+  }
+
+  .mobile-submit-btn {
+    display: none;
+    appearance: none;
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Mobile Portrait Fixed Bottom 3-Column Dock */
+  @media (max-width: 899px) {
+    .topbar-inner { padding: 10px 12px 9px; }
+    .brand h1 { font-size: 15.5px; }
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 10px 330px;
+      margin-top: 10px;
+      gap: 12px;
+    }
+    .passage-card { padding: 14px 13px; }
+    .para-en { font-size: 14.8px; line-height: 1.98; }
+    .blank-btn {
+      min-width: 68px;
+      padding: 1px 7px;
+      font-size: 13px;
+      min-height: 25px;
+    }
+    .fix-pill { font-size: 11px; padding: 2px 6px; }
+
+    .bank-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      z-index: 100;
+      border-radius: 14px 14px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.14);
+    }
+    .bank-head {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+    }
+    .bank-head-l {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bank-title { display: none; }
+    .bank-active-hint { font-size: 11.5px; }
+    .mobile-submit-btn { display: inline-flex; align-items: center; }
+    .bank-collapse-btn { display: inline-flex; align-items: center; }
+    .bank-head-r { display: flex; align-items: center; gap: 5px; }
+    .bank-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .word-card {
+      min-height: 36px;
+      padding: 5px 4px;
+      border-radius: 7px;
+    }
+    .wc-top { gap: 3px; }
+    .wc-letter { font-size: 10.5px; }
+    .wc-word {
+      font-size: 11.2px;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    .wc-pos {
+      font-size: 9.5px;
+      padding: 0 3px;
+      margin-top: 1px;
+    }
+    .wc-badge {
+      top: -5px;
+      right: -2px;
+      min-width: 15px;
+      height: 15px;
+      font-size: 9.5px;
+    }
+    .bank-actions, .bank-note { display: none; }
+    .bank-dock.collapsed .bank-grid { display: none; }
+    .bank-dock.collapsed .bank-head { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <div class="brand">
+        <h1>《阅读B》十五选十 · 选词填空</h1>
+        <span class="brand-pill">纯离线 · 零输入单手点选</span>
+      </div>
+      <div class="status-row">
+        <span class="status-chip">已填 <strong id="st-filled">0</strong>/10</span>
+        <span class="status-chip" id="st-score-chip" style="display:none;">得分 <strong id="st-score">0</strong>/10</span>
+        <span class="status-chip weak">本模式薄弱词 <strong id="st-weak">0</strong></span>
+      </div>
+    </div>
+
+    <div class="mode-tabs" id="mode-tabs" role="tablist"></div>
+
+    <div class="controls-bar">
+      <button type="button" class="ctrl-btn primary" id="btn-new-set">换一套随机 10 空</button>
+      <button type="button" class="ctrl-btn on" id="btn-bank-size">六级仿真 15 选 10</button>
+      <button type="button" class="ctrl-btn" id="btn-weak-first">薄弱词优先抽题：关</button>
+      <button type="button" class="ctrl-btn" id="btn-toggle-zh">显示中文译文</button>
+      <button type="button" class="ctrl-btn" id="btn-toggle-pos">词性提示：关</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace" id="workspace">
+  <section class="passage-col">
+    <div class="passage-card">
+      <div class="passage-head">
+        <h2 class="passage-title" id="passage-title">Unit 1 · 第 8–10 段</h2>
+        <span class="passage-tip" id="passage-tip">先点 A–O 词卡填入高亮空 · 点击已填空可撤回</span>
+      </div>
+      <div id="passage-body"></div>
+    </div>
+
+    <div id="result-wrap"></div>
+
+    <section class="glossary-card">
+      <button type="button" class="glossary-toggle" id="btn-glossary">
+        <span>考前高频词块速览（全部 6 段 · 107 词）</span>
+        <span id="glossary-arrow">展开 ▾</span>
+      </button>
+      <div class="glossary-body" id="glossary-body">
+        <div class="glossary-tools">
+          <span>标注薄弱词来自本地答错记录，可配合上方「薄弱词优先抽题」反复攻克。</span>
+          <button type="button" class="ctrl-btn" id="btn-clear-weak">清空薄弱词库</button>
+        </div>
+        <div id="glossary-content"></div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="bank-dock" id="bank-dock" aria-label="词卡选项面板">
+    <div class="bank-head">
+      <div class="bank-head-l">
+        <span class="bank-title" id="bank-title">词库（A–O · 15 选 10）</span>
+        <span class="bank-active-hint" id="bank-active-hint">当前：<strong>①</strong> · 已填 0/10</span>
+      </div>
+      <div class="bank-head-r">
+        <button type="button" class="mobile-submit-btn" id="btn-submit-mobile">交卷判分</button>
+        <button type="button" class="bank-collapse-btn" id="btn-dock-collapse">收起</button>
+      </div>
+    </div>
+    <div class="bank-grid" id="bank-grid"></div>
+    <div class="bank-actions">
+      <button type="button" class="btn-submit" id="btn-submit-desktop">交卷判分</button>
+      <button type="button" class="btn-clear-all" id="btn-clear-fills">清空已填</button>
+    </div>
+    <div class="bank-note" id="bank-note">全部干扰词均严格取自同一单元，绝不跨单元混抽</div>
+  </aside>
+</main>
+
+<script id="cloze-data" type="application/json">{"meta": {"title": "《阅读B》十五选十选词填空刷题器", "sourcePdf": "阅读B_第一至四单元逐句精读与课后练习详解.pdf", "totalSentences": 50, "totalCandidates": 107, "counts": {"u1_p8_10": 36, "u4_p2_3": 36, "u4_p4": 35, "u4_p2_4": 71}}, "modes": [{"id": "m1", "label": "模式 1 · U1 第 8–10 段", "shortLabel": "U1 第 8–10 段", "subtitle": "Party Politics（完整一篇 · 14 句）", "unit": 1, "paras": [8, 9, 10]}, {"id": "m2", "label": "模式 2 · U4 第 2–3 段", "shortLabel": "U4 第 2–3 段", "subtitle": "留白与城市布局（18 句）", "unit": 4, "paras": [2, 3]}, {"id": "m3", "label": "模式 3 · U4 第 4 段", "shortLabel": "U4 第 4 段", "subtitle": "美日印家居空间（18 句）", "unit": 4, "paras": [4]}, {"id": "m4", "label": "模式 4 · U4 第 2–4 段", "shortLabel": "U4 第 2–4 段", "subtitle": "全段兜底（36 句）", "unit": 4, "paras": [2, 3, 4]}], "paragraphs": [{"id": "u1_p8", "unit": 1, "unitTitle": "Party Politics", "para": 8, "title": "Unit 1 · 第 8 段", "sentences": [{"id": "u1_8.01", "unit": 1, "para": 8, "snum": 1, "label": "8.01", "page": 5, "en": "Let us look at all this spontaneous, carefree fun: There being no proper place for the boss, he or she hangs around the door, concerned about mixing with everyone.", "zh": "且看这番随心所欲、无拘无束的欢乐景象吧。由于没给老板安排合适的位置，老板只好在门口转悠，惦记着怎样才能和大家打成一片。"}, {"id": "u1_8.02", "unit": 1, "para": 8, "snum": 2, "label": "8.02", "page": 6, "en": "It might discourage hospitable bosses to see guests staring at them in horror and then slithering in by a side door.", "zh": "热情好客的老板要是看到客人惊恐地瞪着自己，接着又从侧门溜进来，恐怕也会有些泄气。"}, {"id": "u1_8.03", "unit": 1, "para": 8, "snum": 3, "label": "8.03", "page": 6, "en": "But etiquette’s solution of having everyone greeted in a receiving line was rejected as too stiff.", "zh": "按照礼仪，本可由主人一方列队迎接每位来宾，可这个办法又因显得过于拘谨而被否决了。"}, {"id": "u1_8.04", "unit": 1, "para": 8, "snum": 4, "label": "8.04", "page": 6, "en": "So one can hardly blame employees for recalling a long-ingrained principle of the workplace: Seeing the boss and having a good time are best not scheduled at the same time.", "zh": "所以，员工想起一条早已深入人心的职场准则，也就难怪了。见老板和寻开心这两件事，最好别安排在同一时间。"}]}, {"id": "u1_p9", "unit": 1, "unitTitle": "Party Politics", "para": 9, "title": "Unit 1 · 第 9 段", "sentences": [{"id": "u1_9.01", "unit": 1, "para": 9, "snum": 1, "label": "9.01", "page": 6, "en": "Desperate to make the time count, the boss grabs the nearest available person and starts delivering practiced words about the contribution he makes to their great enterprise.", "zh": "老板一心想好好利用这段时间，便一把拉住离自己最近、眼下能搭上话的人，开始背起早就练熟的那套话，表扬对方为公司这番伟业作出的贡献。"}, {"id": "u1_9.02", "unit": 1, "para": 9, "snum": 2, "label": "9.02", "page": 6, "en": "The reaction is not quite what was hoped for.", "zh": "对方的反应却不大如人所愿。"}, {"id": "u1_9.03", "unit": 1, "para": 9, "snum": 3, "label": "9.03", "page": 6, "en": "Discreet questioning establishes that this is an employee’s guest.", "zh": "小心一打听才弄明白，这人是某位员工带来的客人。"}, {"id": "u1_9.04", "unit": 1, "para": 9, "snum": 4, "label": "9.04", "page": 6, "en": "He doesn’t work for the company, recognize the boss, or appreciate the attention — and, as a matter of fact, has only a passing acquaintance with the employee who issued the invitation.", "zh": "他既不在这家公司工作，也认不出老板，对这番殷勤更不领情。其实，他跟邀请他来的那位员工也不过是点头之交。"}, {"id": "u1_9.05", "unit": 1, "para": 9, "snum": 5, "label": "9.05", "page": 7, "en": "What this guest wants is not professional fellowship but a fresh drink, if the boss would kindly step out of the way.", "zh": "这位客人想要的可不是什么同事间的情谊。他只想再来一杯，劳驾老板让一让路就好。"}]}, {"id": "u1_p10", "unit": 1, "unitTitle": "Party Politics", "para": 10, "title": "Unit 1 · 第 10 段", "sentences": [{"id": "u1_10.01", "unit": 1, "para": 10, "snum": 1, "label": "10.01", "page": 7, "en": "Now, the reason the invitation said “and guest” was to avoid the ticklish issue of who is still married to whom and what the spouse calls itself.", "zh": "说起来，请柬上之所以写“及一位来宾”，就是为了避开这些棘手的问题。究竟谁跟谁还是夫妻？人家的配偶又怎么称呼自己？"}, {"id": "u1_10.02", "unit": 1, "para": 10, "snum": 2, "label": "10.02", "page": 7, "en": "Last year, unmarried employees were furious when their partners were not included, and married employees complained that the forms by which their spouses were addressed were offensive: “Mrs.” offended women who preferred “Ms.,” and wives who had the same surnames outraged everybody who didn’t.", "zh": "去年，未婚员工因为伴侣没受邀请而大发雷霆，已婚员工则抱怨请柬上对配偶的称呼得罪了人。称人家为“太太”，惹恼了更愿意被称作“女士”的女性，而那些随夫姓的妻子，又惹恼了所有没随夫姓的妻子。"}, {"id": "u1_10.03", "unit": 1, "para": 10, "snum": 3, "label": "10.03", "page": 7, "en": "This year, the complaints will be from spouses who were not told that there was a party or who were told that spouses weren’t invited — but found out otherwise.", "zh": "今年，抱怨的会是这样一些配偶，有的压根没被告知有聚会，有的听说不邀请家属，后来却发现根本不是这么回事。"}, {"id": "u1_10.04", "unit": 1, "para": 10, "snum": 4, "label": "10.04", "page": 8, "en": "There won’t be many complaints.", "zh": "抱怨不会很多。"}, {"id": "u1_10.05", "unit": 1, "para": 10, "snum": 5, "label": "10.05", "page": 8, "en": "They will, however, be memorable, darkly charging the company with promoting immorality.", "zh": "不过，这些抱怨却叫人难忘，话里透着怨气，指责公司助长不正之风。"}]}, {"id": "u4_p2", "unit": 4, "unitTitle": "The Cultural Patterning of Space", "para": 2, "title": "Unit 4 · 第 2 段", "sentences": [{"id": "u4_2.01", "unit": 4, "para": 2, "snum": 1, "label": "2.01", "page": 73, "en": "However, some cultural-linguistic systems developed in the opposite direction, that is, from an abstract and subjective vocabulary to a more concrete one.", "zh": "然而，有些文化和语言体系沿着相反的方向发展，也就是从抽象、主观的词汇体系向更具体的词汇体系发展。"}, {"id": "u4_2.02", "unit": 4, "para": 2, "snum": 2, "label": "2.02", "page": 73, "en": "For example, Whorf tells us that in the Hopi language the word heart, a concrete term, can be shown to be a late formation from the abstract terms think or remember.", "zh": "例如，沃尔夫告诉我们，有证据表明，霍皮语中表示“心”的这个具体词，是后来才从表示“思考”或“记得”的抽象词演变而来的。"}, {"id": "u4_2.03", "unit": 4, "para": 2, "snum": 3, "label": "2.03", "page": 74, "en": "Similarly, although it seems to Westerners, and especially to Americans, that objective, tangible “reality” must precede any subjective or inner experience, in fact many Asian and other non-European cultures view inner experience as the basis for one’s perceptions of physical reality.", "zh": "同样，在西方人，尤其是美国人看来，客观、可触知的“现实”必定先于任何主观或内在体验。然而事实上，在许多亚洲文化和其他非欧洲文化中，内在体验才被视为人们感知物质现实的基础。"}, {"id": "u4_2.04", "unit": 4, "para": 2, "snum": 4, "label": "2.04", "page": 74, "en": "Thus although Americans are taught to perceive and react to the arrangement of objects in space and to think of space as being “wasted” unless it is filled with objects, the Japanese are trained to give meaning to space itself and to value “empty” space.", "zh": "因此，美国人所受的教育使他们留意物体在空间中的排列方式并作出相应反应，还使他们认为，空间若没摆满东西，就算被“浪费”了。日本人受到的教导则是赋予空间本身以意义，珍视“空”出来的空间。"}, {"id": "u4_2.05", "unit": 4, "para": 2, "snum": 5, "label": "2.05", "page": 74, "en": "For example, in many of their arts such as painting, garden design, and floral arrangements, the chief quality of composition is that essence of beauty the Japanese call shibumi.", "zh": "例如，在绘画、庭园设计和插花等许多日本艺术中，布局最讲究的正是日本人称为 shibumi 的那种美的精髓，也就是含蓄素雅之美。"}, {"id": "u4_2.06", "unit": 4, "para": 2, "snum": 6, "label": "2.06", "page": 74, "en": "A painting that shows everything instead of leaving something unsaid is without shibumi.", "zh": "一幅画若把一切都表现得一览无余，丝毫不给人留下想象的余地，也就没有了这种含蓄之美。"}, {"id": "u4_2.07", "unit": 4, "para": 2, "snum": 7, "label": "2.07", "page": 74, "en": "The Japanese artist will often represent the entire sky with one brush stroke or a distant mountain with one simple contour line — this is shibumi.", "zh": "日本艺术家往往只用一笔就勾出整片天空，或只用一道简洁的轮廓线就画出一座远山。这便是所谓的含蓄素雅之美。"}, {"id": "u4_2.08", "unit": 4, "para": 2, "snum": 8, "label": "2.08", "page": 75, "en": "To the Western eye, however, the large areas of “empty” space in such paintings make them look incomplete.", "zh": "然而，在西方人眼里，这类画作上大片的“留白”却使画面显得不完整。"}]}, {"id": "u4_p3", "unit": 4, "unitTitle": "The Cultural Patterning of Space", "para": 3, "title": "Unit 4 · 第 3 段", "sentences": [{"id": "u4_3.01", "unit": 4, "para": 3, "snum": 1, "label": "3.01", "page": 75, "en": "It is not only the East and the West that are different in their patterning of space.", "zh": "空间布局上的差异并不限于东西方之间。"}, {"id": "u4_3.02", "unit": 4, "para": 3, "snum": 2, "label": "3.02", "page": 75, "en": "We can also see cross-cultural varieties of spatial perception when we look at arrangements of urban space in different Western cultures.", "zh": "考察不同西方文化中的城市空间布局时，我们同样能看出各文化在空间感知上的差异。"}, {"id": "u4_3.03", "unit": 4, "para": 3, "snum": 3, "label": "3.03", "page": 75, "en": "For instance, in the United States, cities are usually laid out along a grid, with the axes generally north/south and east/west.", "zh": "例如，美国城市通常采用方格网式布局，纵横两条轴线大体上分别沿南北和东西方向延伸。"}, {"id": "u4_3.04", "unit": 4, "para": 3, "snum": 4, "label": "3.04", "page": 75, "en": "Streets and buildings are numbered sequentially.", "zh": "街道和建筑物依次编号。"}, {"id": "u4_3.05", "unit": 4, "para": 3, "snum": 5, "label": "3.05", "page": 75, "en": "This arrangement, of course, makes perfect sense to Americans.", "zh": "这种安排在美国人看来当然再合理不过了。"}, {"id": "u4_3.06", "unit": 4, "para": 3, "snum": 6, "label": "3.06", "page": 75, "en": "When Americans walk in a city like Paris, which is laid out with the main streets radiating from centers, they often get lost.", "zh": "美国人在巴黎这样的城市里步行时，常常会迷路。那里的主要街道从各个中心向四周呈放射状延伸。"}, {"id": "u4_3.07", "unit": 4, "para": 3, "snum": 7, "label": "3.07", "page": 75, "en": "Furthermore, streets in Paris are named, not numbered, and the names often change after a few blocks.", "zh": "此外，巴黎的街道以名称标识，不按数字编号，而且常常走过几个街区，街名就变了。"}, {"id": "u4_3.08", "unit": 4, "para": 3, "snum": 8, "label": "3.08", "page": 76, "en": "It is amazing to Americans how anyone gets around, yet Parisians seem to do well.", "zh": "美国人很难想象，在这样的地方，人们怎么还能认得路。可巴黎人似乎应付得挺好。"}, {"id": "u4_3.09", "unit": 4, "para": 3, "snum": 9, "label": "3.09", "page": 76, "en": "Edward Hall, in The Silent Language, suggests that the layout of space characteristic of French cities is only one aspect of the theme of centralization that characterizes French culture.", "zh": "爱德华·霍尔在《无声的语言》中指出，集中化是法国文化的一大特点，法国城市特有的空间布局只是这一特点的一种表现。"}, {"id": "u4_3.10", "unit": 4, "para": 3, "snum": 10, "label": "3.10", "page": 76, "en": "Thus Paris is the center of France, French government and educational systems are highly centralized, and in French offices the most important person has his or her desk in the middle of the office.", "zh": "因此，巴黎是法国的中心，法国的行政和教育体系高度集中，而在法国的办公室里，地位最重要的人也把办公桌摆在办公室中央。"}]}, {"id": "u4_p4", "unit": 4, "unitTitle": "The Cultural Patterning of Space", "para": 4, "title": "Unit 4 · 第 4 段", "sentences": [{"id": "u4_4.01", "unit": 4, "para": 4, "snum": 1, "label": "4.01", "page": 76, "en": "Another aspect of the cultural patterning of space concerns the functions of spaces.", "zh": "文化对空间格局的影响还体现在不同空间的用途上。"}, {"id": "u4_4.02", "unit": 4, "para": 4, "snum": 2, "label": "4.02", "page": 76, "en": "In middle-class America, specific spaces are designated for specific activities.", "zh": "在美国中产阶层的生活中，特定的空间有特定的用途。"}, {"id": "u4_4.03", "unit": 4, "para": 4, "snum": 3, "label": "4.03", "page": 76, "en": "Any intrusion of one activity into a space that it was not designed for is immediately felt as inappropriate.", "zh": "一项活动一旦占用了原本另有用途的空间，人们马上就会觉得不合适。"}, {"id": "u4_4.04", "unit": 4, "para": 4, "snum": 4, "label": "4.04", "page": 77, "en": "In contrast, in Japan, this is not true: walls are movable, and rooms are used for one purpose during the day and another purpose in the evening and at night.", "zh": "相比之下，日本的情况却不同。隔墙可以移动，同一个房间白天作一种用途，到了傍晚和夜间又可另作他用。"}, {"id": "u4_4.05", "unit": 4, "para": 4, "snum": 5, "label": "4.05", "page": 77, "en": "In India there is yet another culturally patterned use of space.", "zh": "在印度，文化又塑造出另一种空间使用方式。"}, {"id": "u4_4.06", "unit": 4, "para": 4, "snum": 6, "label": "4.06", "page": 77, "en": "The function of space in India, both in public and in private places, is connected with concepts of superiority and inferiority.", "zh": "在印度，无论是公共场所还是私人场所，空间的用途都与尊卑观念有关。"}, {"id": "u4_4.07", "unit": 4, "para": 4, "snum": 7, "label": "4.07", "page": 77, "en": "In Indian cities, villages, and even within the home, certain spaces are designated as polluted, or inferior, because of the activities that take place there and the kinds of people who use such space.", "zh": "在印度的城市、乡村，甚至家庭内部，人们会根据某个空间用来开展哪些活动、由哪些人使用，把某些场所划为不洁或低等的区域。"}, {"id": "u4_4.08", "unit": 4, "para": 4, "snum": 8, "label": "4.08", "page": 77, "en": "Spaces in India are segregated so that high caste and low caste, males and females, secular and sacred activities are kept apart.", "zh": "印度的空间被划分开来，使高种姓者与低种姓者、男性与女性、世俗活动与宗教活动彼此分开。"}, {"id": "u4_4.09", "unit": 4, "para": 4, "snum": 9, "label": "4.09", "page": 77, "en": "This pattern has been used for thousands of years, as demonstrated by the archaeological evidence uncovered in ancient Indian cities.", "zh": "在印度古代城市遗址中发现的考古证据表明，这种格局已经沿用了数千年。"}, {"id": "u4_4.10", "unit": 4, "para": 4, "snum": 10, "label": "4.10", "page": 77, "en": "It is a remarkably persistent pattern, even in modern India, where public transportation reserves a separate space for women.", "zh": "这种格局延续之久令人瞩目。即使在现代印度，公共交通工具上也为女性保留了单独的区域。"}, {"id": "u4_4.11", "unit": 4, "para": 4, "snum": 11, "label": "4.11", "page": 77, "en": "For example, Chandigarh is a modern Indian city designed by a French architect.", "zh": "例如，昌迪加尔是印度一座由法国建筑师设计的现代化城市。"}, {"id": "u4_4.12", "unit": 4, "para": 4, "snum": 12, "label": "4.12", "page": 78, "en": "The apartments were built according to European concepts, but the Indians living there found certain aspects inconsistent with their previous use of living space.", "zh": "这里的公寓按照欧洲的设计理念建造，但住进去的印度人发现，有些地方与他们以往使用居住空间的习惯不相符。"}, {"id": "u4_4.13", "unit": 4, "para": 4, "snum": 13, "label": "4.13", "page": 78, "en": "Ruth Freed, an anthropologist who worked in India, found that Indian families living in Chandigarh modified their apartments by using curtains to separate the men’s and women’s spaces.", "zh": "曾在印度工作的人类学家露丝·弗里德发现，住在昌迪加尔的印度家庭对公寓作了改动，用帘子把男人和女人各自的活动区域隔开。"}, {"id": "u4_4.14", "unit": 4, "para": 4, "snum": 14, "label": "4.14", "page": 78, "en": "The families also continued to eat in the kitchen, a traditional pattern, and the living/dining room was only used when Western guests were present.", "zh": "这些家庭也依旧照传统习惯在厨房里吃饭，只有西方客人来访时，才会使用那间兼作饭厅的客厅。"}, {"id": "u4_4.15", "unit": 4, "para": 4, "snum": 15, "label": "4.15", "page": 78, "en": "Traditional Indian village living takes place in an area surrounded by a wall.", "zh": "在传统的印度村落里，人们的日常生活是在围墙环绕的院落里进行的。"}, {"id": "u4_4.16", "unit": 4, "para": 4, "snum": 16, "label": "4.16", "page": 78, "en": "The courtyard gives privacy to each residence group.", "zh": "这样的庭院让每一组住户都享有自己的私密空间。"}, {"id": "u4_4.17", "unit": 4, "para": 4, "snum": 17, "label": "4.17", "page": 78, "en": "Chandigarh apartments, however, were built with large windows, reflecting the European value of light and sun, so many Chandigarh families pasted paper over the windows to recreate the privacy of the traditional courtyard.", "zh": "然而，昌迪加尔的公寓装有大窗户，体现了欧洲人对采光和日照的重视。于是，许多当地家庭在窗户上糊了纸，想找回传统庭院里的那份私密感。"}, {"id": "u4_4.18", "unit": 4, "para": 4, "snum": 18, "label": "4.18", "page": 79, "en": "Freed suggests that these traditional Indian patterns may represent an adaptation to a densely populated environment.", "zh": "弗里德认为，印度的这些传统做法可能体现了人们对人口稠密环境的适应。"}]}], "candidates": [{"id": "u1c_01", "unit": 1, "para": 8, "sentId": "u1_8.01", "sentLabel": "8.01", "word": "spontaneous", "start": 24, "end": 35, "pos": "adj.", "meaning": "自发的，即兴的", "collocation": "spontaneous, carefree fun"}, {"id": "u1c_02", "unit": 1, "para": 8, "sentId": "u1_8.01", "sentLabel": "8.01", "word": "carefree", "start": 37, "end": 45, "pos": "adj.", "meaning": "无忧无虑的，无拘无束的", "collocation": "spontaneous, carefree fun"}, {"id": "u1c_03", "unit": 1, "para": 8, "sentId": "u1_8.01", "sentLabel": "8.01", "word": "mixing", "start": 142, "end": 148, "pos": "v.-ing", "meaning": "融洽相处，打成一片", "collocation": "concerned about mixing with everyone"}, {"id": "u1c_04", "unit": 1, "para": 8, "sentId": "u1_8.02", "sentLabel": "8.02", "word": "discourage", "start": 9, "end": 19, "pos": "v.", "meaning": "使泄气，使灰心", "collocation": "discourage hospitable bosses"}, {"id": "u1c_05", "unit": 1, "para": 8, "sentId": "u1_8.02", "sentLabel": "8.02", "word": "hospitable", "start": 20, "end": 30, "pos": "adj.", "meaning": "热情好客的", "collocation": "hospitable bosses"}, {"id": "u1c_06", "unit": 1, "para": 8, "sentId": "u1_8.02", "sentLabel": "8.02", "word": "slithering", "start": 87, "end": 97, "pos": "v.-ing", "meaning": "（如蛇般）悄悄溜进", "collocation": "slithering in by a side door"}, {"id": "u1c_07", "unit": 1, "para": 8, "sentId": "u1_8.03", "sentLabel": "8.03", "word": "rejected", "start": 76, "end": 84, "pos": "v.-ed", "meaning": "被否决，被拒绝", "collocation": "rejected as too stiff"}, {"id": "u1c_08", "unit": 1, "para": 8, "sentId": "u1_8.03", "sentLabel": "8.03", "word": "stiff", "start": 92, "end": 97, "pos": "adj.", "meaning": "拘谨的，生硬的", "collocation": "rejected as too stiff"}, {"id": "u1c_09", "unit": 1, "para": 8, "sentId": "u1_8.04", "sentLabel": "8.04", "word": "hardly", "start": 11, "end": 17, "pos": "adv.", "meaning": "几乎不能，难怪不", "collocation": "one can hardly blame employees"}, {"id": "u1c_10", "unit": 1, "para": 8, "sentId": "u1_8.04", "sentLabel": "8.04", "word": "blame", "start": 18, "end": 23, "pos": "v.", "meaning": "责怪，归咎于", "collocation": "blame employees for recalling"}, {"id": "u1c_11", "unit": 1, "para": 8, "sentId": "u1_8.04", "sentLabel": "8.04", "word": "recalling", "start": 38, "end": 47, "pos": "v.-ing", "meaning": "想起，回忆起", "collocation": "recalling a long-ingrained principle"}, {"id": "u1c_12", "unit": 1, "para": 8, "sentId": "u1_8.04", "sentLabel": "8.04", "word": "principle", "start": 65, "end": 74, "pos": "n.", "meaning": "准则，原则", "collocation": "a long-ingrained principle of the workplace"}, {"id": "u1c_13", "unit": 1, "para": 8, "sentId": "u1_8.04", "sentLabel": "8.04", "word": "scheduled", "start": 145, "end": 154, "pos": "v.-ed", "meaning": "被安排，被排期", "collocation": "best not scheduled at the same time"}, {"id": "u1c_14", "unit": 1, "para": 9, "sentId": "u1_9.01", "sentLabel": "9.01", "word": "grabs", "start": 43, "end": 48, "pos": "v.", "meaning": "一把拉住，抓住", "collocation": "grabs the nearest available person"}, {"id": "u1c_15", "unit": 1, "para": 9, "sentId": "u1_9.01", "sentLabel": "9.01", "word": "available", "start": 61, "end": 70, "pos": "adj.", "meaning": "手边现有的，可搭话的", "collocation": "the nearest available person"}, {"id": "u1c_16", "unit": 1, "para": 9, "sentId": "u1_9.01", "sentLabel": "9.01", "word": "delivering", "start": 89, "end": 99, "pos": "v.-ing", "meaning": "发表，背出（套话）", "collocation": "delivering practiced words"}, {"id": "u1c_17", "unit": 1, "para": 9, "sentId": "u1_9.01", "sentLabel": "9.01", "word": "practiced", "start": 100, "end": 109, "pos": "adj.", "meaning": "练熟的，套路化的", "collocation": "delivering practiced words"}, {"id": "u1c_18", "unit": 1, "para": 9, "sentId": "u1_9.01", "sentLabel": "9.01", "word": "contribution", "start": 126, "end": 138, "pos": "n.", "meaning": "贡献", "collocation": "the contribution he makes"}, {"id": "u1c_19", "unit": 1, "para": 9, "sentId": "u1_9.03", "sentLabel": "9.03", "word": "establishes", "start": 21, "end": 32, "pos": "v.", "meaning": "查明，证实", "collocation": "Discreet questioning establishes that"}, {"id": "u1c_20", "unit": 1, "para": 9, "sentId": "u1_9.04", "sentLabel": "9.04", "word": "appreciate", "start": 56, "end": 66, "pos": "v.", "meaning": "领情，感激", "collocation": "appreciate the attention"}, {"id": "u1c_21", "unit": 1, "para": 9, "sentId": "u1_9.04", "sentLabel": "9.04", "word": "passing", "start": 120, "end": 127, "pos": "adj.", "meaning": "短暂的，点头之交的", "collocation": "a passing acquaintance with"}, {"id": "u1c_22", "unit": 1, "para": 9, "sentId": "u1_9.04", "sentLabel": "9.04", "word": "acquaintance", "start": 128, "end": 140, "pos": "n.", "meaning": "熟人，相识关系", "collocation": "a passing acquaintance with"}, {"id": "u1c_23", "unit": 1, "para": 9, "sentId": "u1_9.04", "sentLabel": "9.04", "word": "issued", "start": 163, "end": 169, "pos": "v.-ed", "meaning": "发出，签发（邀请）", "collocation": "issued the invitation"}, {"id": "u1c_24", "unit": 1, "para": 9, "sentId": "u1_9.05", "sentLabel": "9.05", "word": "fellowship", "start": 42, "end": 52, "pos": "n.", "meaning": "同僚情谊，交情", "collocation": "professional fellowship"}, {"id": "u1c_25", "unit": 1, "para": 9, "sentId": "u1_9.05", "sentLabel": "9.05", "word": "kindly", "start": 90, "end": 96, "pos": "adv.", "meaning": "劳驾，好心地", "collocation": "kindly step out of the way"}, {"id": "u1c_26", "unit": 1, "para": 10, "sentId": "u1_10.01", "sentLabel": "10.01", "word": "ticklish", "start": 65, "end": 73, "pos": "adj.", "meaning": "棘手的，微妙难办的", "collocation": "avoid the ticklish issue"}, {"id": "u1c_27", "unit": 1, "para": 10, "sentId": "u1_10.02", "sentLabel": "10.02", "word": "furious", "start": 36, "end": 43, "pos": "adj.", "meaning": "大发雷霆的，狂怒的", "collocation": "unmarried employees were furious"}, {"id": "u1c_28", "unit": 1, "para": 10, "sentId": "u1_10.02", "sentLabel": "10.02", "word": "addressed", "start": 159, "end": 168, "pos": "v.-ed", "meaning": "被称呼", "collocation": "spouses were addressed"}, {"id": "u1c_29", "unit": 1, "para": 10, "sentId": "u1_10.02", "sentLabel": "10.02", "word": "offensive", "start": 174, "end": 183, "pos": "adj.", "meaning": "冒犯的，得罪人的", "collocation": "forms ... were offensive"}, {"id": "u1c_30", "unit": 1, "para": 10, "sentId": "u1_10.02", "sentLabel": "10.02", "word": "outraged", "start": 264, "end": 272, "pos": "v.-ed", "meaning": "激怒，使极为愤慨", "collocation": "outraged everybody who didn’t"}, {"id": "u1c_31", "unit": 1, "para": 10, "sentId": "u1_10.03", "sentLabel": "10.03", "word": "otherwise", "start": 150, "end": 159, "pos": "adv.", "meaning": "相反地，事实并非如此", "collocation": "found out otherwise"}, {"id": "u1c_32", "unit": 1, "para": 10, "sentId": "u1_10.05", "sentLabel": "10.05", "word": "memorable", "start": 23, "end": 32, "pos": "adj.", "meaning": "令人难忘的", "collocation": "be memorable"}, {"id": "u1c_33", "unit": 1, "para": 10, "sentId": "u1_10.05", "sentLabel": "10.05", "word": "darkly", "start": 34, "end": 40, "pos": "adv.", "meaning": "充满怨气地，阴郁地", "collocation": "darkly charging the company"}, {"id": "u1c_34", "unit": 1, "para": 10, "sentId": "u1_10.05", "sentLabel": "10.05", "word": "charging", "start": 41, "end": 49, "pos": "v.-ing", "meaning": "指责，控告", "collocation": "charging the company with"}, {"id": "u1c_35", "unit": 1, "para": 10, "sentId": "u1_10.05", "sentLabel": "10.05", "word": "promoting", "start": 67, "end": 76, "pos": "v.-ing", "meaning": "助长，宣扬（不良风气）", "collocation": "promoting immorality"}, {"id": "u1c_36", "unit": 1, "para": 10, "sentId": "u1_10.05", "sentLabel": "10.05", "word": "immorality", "start": 77, "end": 87, "pos": "n.", "meaning": "不道德行为，不正之风", "collocation": "promoting immorality"}, {"id": "u4ac_01", "unit": 4, "para": 2, "sentId": "u4_2.01", "sentLabel": "2.01", "word": "developed", "start": 42, "end": 51, "pos": "v.-ed", "meaning": "发展，演变", "collocation": "developed in the opposite direction"}, {"id": "u4ac_02", "unit": 4, "para": 2, "sentId": "u4_2.01", "sentLabel": "2.01", "word": "opposite", "start": 59, "end": 67, "pos": "adj.", "meaning": "相反的", "collocation": "in the opposite direction"}, {"id": "u4ac_03", "unit": 4, "para": 2, "sentId": "u4_2.01", "sentLabel": "2.01", "word": "abstract", "start": 96, "end": 104, "pos": "adj.", "meaning": "抽象的", "collocation": "abstract and subjective vocabulary"}, {"id": "u4ac_04", "unit": 4, "para": 2, "sentId": "u4_2.01", "sentLabel": "2.01", "word": "subjective", "start": 109, "end": 119, "pos": "adj.", "meaning": "主观的", "collocation": "abstract and subjective vocabulary"}, {"id": "u4ac_05", "unit": 4, "para": 2, "sentId": "u4_2.01", "sentLabel": "2.01", "word": "concrete", "start": 141, "end": 149, "pos": "adj.", "meaning": "具体的，具象的", "collocation": "a more concrete one"}, {"id": "u4ac_06", "unit": 4, "para": 2, "sentId": "u4_2.02", "sentLabel": "2.02", "word": "formation", "start": 113, "end": 122, "pos": "n.", "meaning": "构词，衍生形式", "collocation": "a late formation from"}, {"id": "u4ac_07", "unit": 4, "para": 2, "sentId": "u4_2.03", "sentLabel": "2.03", "word": "especially", "start": 48, "end": 58, "pos": "adv.", "meaning": "尤其是，特别地", "collocation": "especially to Americans"}, {"id": "u4ac_08", "unit": 4, "para": 2, "sentId": "u4_2.03", "sentLabel": "2.03", "word": "objective", "start": 78, "end": 87, "pos": "adj.", "meaning": "客观的", "collocation": "objective, tangible “reality”"}, {"id": "u4ac_09", "unit": 4, "para": 2, "sentId": "u4_2.03", "sentLabel": "2.03", "word": "tangible", "start": 89, "end": 97, "pos": "adj.", "meaning": "可触知的，有形的", "collocation": "objective, tangible “reality”"}, {"id": "u4ac_10", "unit": 4, "para": 2, "sentId": "u4_2.03", "sentLabel": "2.03", "word": "precede", "start": 113, "end": 120, "pos": "v.", "meaning": "先于，居……之前", "collocation": "must precede any subjective"}, {"id": "u4ac_11", "unit": 4, "para": 2, "sentId": "u4_2.03", "sentLabel": "2.03", "word": "perceptions", "start": 253, "end": 264, "pos": "n.", "meaning": "感知，认知方式", "collocation": "perceptions of physical reality"}, {"id": "u4ac_12", "unit": 4, "para": 2, "sentId": "u4_2.04", "sentLabel": "2.04", "word": "perceive", "start": 38, "end": 46, "pos": "v.", "meaning": "感知，察觉", "collocation": "taught to perceive and react"}, {"id": "u4ac_13", "unit": 4, "para": 2, "sentId": "u4_2.04", "sentLabel": "2.04", "word": "arrangement", "start": 64, "end": 75, "pos": "n.", "meaning": "排列方式，布局", "collocation": "arrangement of objects in space"}, {"id": "u4ac_14", "unit": 4, "para": 2, "sentId": "u4_2.04", "sentLabel": "2.04", "word": "wasted", "start": 128, "end": 134, "pos": "v.-ed", "meaning": "被浪费的", "collocation": "space as being “wasted”"}, {"id": "u4ac_15", "unit": 4, "para": 2, "sentId": "u4_2.04", "sentLabel": "2.04", "word": "trained", "start": 187, "end": 194, "pos": "v.-ed", "meaning": "受教导，被训练", "collocation": "trained to give meaning to"}, {"id": "u4ac_16", "unit": 4, "para": 2, "sentId": "u4_2.04", "sentLabel": "2.04", "word": "value", "start": 234, "end": 239, "pos": "v.", "meaning": "珍视，重视", "collocation": "to value “empty” space"}, {"id": "u4ac_17", "unit": 4, "para": 2, "sentId": "u4_2.05", "sentLabel": "2.05", "word": "composition", "start": 114, "end": 125, "pos": "n.", "meaning": "构图，布局", "collocation": "chief quality of composition"}, {"id": "u4ac_18", "unit": 4, "para": 2, "sentId": "u4_2.05", "sentLabel": "2.05", "word": "essence", "start": 134, "end": 141, "pos": "n.", "meaning": "精髓，本质", "collocation": "that essence of beauty"}, {"id": "u4ac_19", "unit": 4, "para": 2, "sentId": "u4_2.06", "sentLabel": "2.06", "word": "leaving", "start": 44, "end": 51, "pos": "v.-ing", "meaning": "留下，留出", "collocation": "leaving something unsaid"}, {"id": "u4ac_20", "unit": 4, "para": 2, "sentId": "u4_2.06", "sentLabel": "2.06", "word": "unsaid", "start": 62, "end": 68, "pos": "adj.", "meaning": "未说破的，留有余地的", "collocation": "leaving something unsaid"}, {"id": "u4ac_21", "unit": 4, "para": 2, "sentId": "u4_2.07", "sentLabel": "2.07", "word": "represent", "start": 31, "end": 40, "pos": "v.", "meaning": "表现，描绘", "collocation": "represent the entire sky"}, {"id": "u4ac_22", "unit": 4, "para": 2, "sentId": "u4_2.08", "sentLabel": "2.08", "word": "incomplete", "start": 95, "end": 105, "pos": "adj.", "meaning": "不完整的，未完成的", "collocation": "make them look incomplete"}, {"id": "u4ac_23", "unit": 4, "para": 3, "sentId": "u4_3.01", "sentLabel": "3.01", "word": "patterning", "start": 65, "end": 75, "pos": "n.", "meaning": "格局塑造，模式化安排", "collocation": "patterning of space"}, {"id": "u4ac_24", "unit": 4, "para": 3, "sentId": "u4_3.02", "sentLabel": "3.02", "word": "cross-cultural", "start": 16, "end": 30, "pos": "adj.", "meaning": "跨文化的", "collocation": "cross-cultural varieties of"}, {"id": "u4ac_25", "unit": 4, "para": 3, "sentId": "u4_3.02", "sentLabel": "3.02", "word": "varieties", "start": 31, "end": 40, "pos": "n.", "meaning": "差异，多样形式", "collocation": "varieties of spatial perception"}, {"id": "u4ac_26", "unit": 4, "para": 3, "sentId": "u4_3.02", "sentLabel": "3.02", "word": "spatial", "start": 44, "end": 51, "pos": "adj.", "meaning": "空间的", "collocation": "spatial perception"}, {"id": "u4ac_27", "unit": 4, "para": 3, "sentId": "u4_3.02", "sentLabel": "3.02", "word": "urban", "start": 95, "end": 100, "pos": "adj.", "meaning": "城市的，都市的", "collocation": "arrangements of urban space"}, {"id": "u4ac_28", "unit": 4, "para": 3, "sentId": "u4_3.03", "sentLabel": "3.03", "word": "generally", "start": 92, "end": 101, "pos": "adv.", "meaning": "大体上，通常", "collocation": "axes generally north/south"}, {"id": "u4ac_29", "unit": 4, "para": 3, "sentId": "u4_3.04", "sentLabel": "3.04", "word": "numbered", "start": 26, "end": 34, "pos": "v.-ed", "meaning": "被编号", "collocation": "numbered sequentially"}, {"id": "u4ac_30", "unit": 4, "para": 3, "sentId": "u4_3.04", "sentLabel": "3.04", "word": "sequentially", "start": 35, "end": 47, "pos": "adv.", "meaning": "依次地，按顺序地", "collocation": "numbered sequentially"}, {"id": "u4ac_31", "unit": 4, "para": 3, "sentId": "u4_3.06", "sentLabel": "3.06", "word": "radiating", "start": 82, "end": 91, "pos": "v.-ing", "meaning": "呈放射状延伸的", "collocation": "main streets radiating from centers"}, {"id": "u4ac_32", "unit": 4, "para": 3, "sentId": "u4_3.09", "sentLabel": "3.09", "word": "characteristic", "start": 71, "end": 85, "pos": "adj.", "meaning": "特有的，典型的", "collocation": "characteristic of French cities"}, {"id": "u4ac_33", "unit": 4, "para": 3, "sentId": "u4_3.09", "sentLabel": "3.09", "word": "centralization", "start": 138, "end": 152, "pos": "n.", "meaning": "集中化，中央集权", "collocation": "the theme of centralization"}, {"id": "u4ac_34", "unit": 4, "para": 3, "sentId": "u4_3.09", "sentLabel": "3.09", "word": "characterizes", "start": 158, "end": 171, "pos": "v.", "meaning": "成为……的特征", "collocation": "characterizes French culture"}, {"id": "u4ac_35", "unit": 4, "para": 3, "sentId": "u4_3.10", "sentLabel": "3.10", "word": "highly", "start": 82, "end": 88, "pos": "adv.", "meaning": "高度地，非常", "collocation": "highly centralized"}, {"id": "u4ac_36", "unit": 4, "para": 3, "sentId": "u4_3.10", "sentLabel": "3.10", "word": "centralized", "start": 89, "end": 100, "pos": "v.-ed", "meaning": "高度集中的", "collocation": "highly centralized"}, {"id": "u4bc_01", "unit": 4, "para": 4, "sentId": "u4_4.01", "sentLabel": "4.01", "word": "concerns", "start": 51, "end": 59, "pos": "v.", "meaning": "涉及，关系到", "collocation": "concerns the functions of spaces"}, {"id": "u4bc_02", "unit": 4, "para": 4, "sentId": "u4_4.01", "sentLabel": "4.01", "word": "functions", "start": 64, "end": 73, "pos": "n.", "meaning": "功能，用途", "collocation": "the functions of spaces"}, {"id": "u4bc_03", "unit": 4, "para": 4, "sentId": "u4_4.02", "sentLabel": "4.02", "word": "designated", "start": 45, "end": 55, "pos": "v.-ed", "meaning": "被指定，被划定", "collocation": "designated for specific activities"}, {"id": "u4bc_04", "unit": 4, "para": 4, "sentId": "u4_4.03", "sentLabel": "4.03", "word": "intrusion", "start": 4, "end": 13, "pos": "n.", "meaning": "侵入，占用", "collocation": "intrusion of one activity into a space"}, {"id": "u4bc_05", "unit": 4, "para": 4, "sentId": "u4_4.03", "sentLabel": "4.03", "word": "immediately", "start": 75, "end": 86, "pos": "adv.", "meaning": "立刻，马上", "collocation": "immediately felt as inappropriate"}, {"id": "u4bc_06", "unit": 4, "para": 4, "sentId": "u4_4.03", "sentLabel": "4.03", "word": "inappropriate", "start": 95, "end": 108, "pos": "adj.", "meaning": "不合适的，不得体的", "collocation": "felt as inappropriate"}, {"id": "u4bc_07", "unit": 4, "para": 4, "sentId": "u4_4.04", "sentLabel": "4.04", "word": "movable", "start": 51, "end": 58, "pos": "adj.", "meaning": "可移动的", "collocation": "walls are movable"}, {"id": "u4bc_08", "unit": 4, "para": 4, "sentId": "u4_4.05", "sentLabel": "4.05", "word": "culturally", "start": 30, "end": 40, "pos": "adv.", "meaning": "在文化上，由文化决定地", "collocation": "culturally patterned use of space"}, {"id": "u4bc_09", "unit": 4, "para": 4, "sentId": "u4_4.05", "sentLabel": "4.05", "word": "patterned", "start": 41, "end": 50, "pos": "v.-ed", "meaning": "形成格局的，模式化的", "collocation": "culturally patterned use of space"}, {"id": "u4bc_10", "unit": 4, "para": 4, "sentId": "u4_4.06", "sentLabel": "4.06", "word": "superiority", "start": 100, "end": 111, "pos": "n.", "meaning": "优越，尊贵", "collocation": "concepts of superiority and inferiority"}, {"id": "u4bc_11", "unit": 4, "para": 4, "sentId": "u4_4.06", "sentLabel": "4.06", "word": "inferiority", "start": 116, "end": 127, "pos": "n.", "meaning": "低等，卑微", "collocation": "superiority and inferiority"}, {"id": "u4bc_12", "unit": 4, "para": 4, "sentId": "u4_4.07", "sentLabel": "4.07", "word": "polluted", "start": 87, "end": 95, "pos": "adj.", "meaning": "不洁的，受污染的", "collocation": "designated as polluted, or inferior"}, {"id": "u4bc_13", "unit": 4, "para": 4, "sentId": "u4_4.07", "sentLabel": "4.07", "word": "inferior", "start": 100, "end": 108, "pos": "adj.", "meaning": "低等的，次等的", "collocation": "polluted, or inferior"}, {"id": "u4bc_14", "unit": 4, "para": 4, "sentId": "u4_4.08", "sentLabel": "4.08", "word": "segregated", "start": 20, "end": 30, "pos": "v.-ed", "meaning": "被隔离，被分隔开", "collocation": "Spaces in India are segregated"}, {"id": "u4bc_15", "unit": 4, "para": 4, "sentId": "u4_4.08", "sentLabel": "4.08", "word": "caste", "start": 44, "end": 49, "pos": "n.", "meaning": "种姓", "collocation": "high caste and low caste"}, {"id": "u4bc_16", "unit": 4, "para": 4, "sentId": "u4_4.08", "sentLabel": "4.08", "word": "secular", "start": 84, "end": 91, "pos": "adj.", "meaning": "世俗的，非宗教的", "collocation": "secular and sacred activities"}, {"id": "u4bc_17", "unit": 4, "para": 4, "sentId": "u4_4.08", "sentLabel": "4.08", "word": "sacred", "start": 96, "end": 102, "pos": "adj.", "meaning": "神圣的，宗教的", "collocation": "secular and sacred activities"}, {"id": "u4bc_18", "unit": 4, "para": 4, "sentId": "u4_4.09", "sentLabel": "4.09", "word": "demonstrated", "start": 54, "end": 66, "pos": "v.-ed", "meaning": "被证实，被表明", "collocation": "as demonstrated by the archaeological evidence"}, {"id": "u4bc_19", "unit": 4, "para": 4, "sentId": "u4_4.09", "sentLabel": "4.09", "word": "archaeological", "start": 74, "end": 88, "pos": "adj.", "meaning": "考古学的", "collocation": "archaeological evidence"}, {"id": "u4bc_20", "unit": 4, "para": 4, "sentId": "u4_4.09", "sentLabel": "4.09", "word": "uncovered", "start": 98, "end": 107, "pos": "v.-ed", "meaning": "被发掘出，被揭示", "collocation": "evidence uncovered in ancient Indian cities"}, {"id": "u4bc_21", "unit": 4, "para": 4, "sentId": "u4_4.10", "sentLabel": "4.10", "word": "remarkably", "start": 8, "end": 18, "pos": "adv.", "meaning": "显著地，令人瞩目地", "collocation": "a remarkably persistent pattern"}, {"id": "u4bc_22", "unit": 4, "para": 4, "sentId": "u4_4.10", "sentLabel": "4.10", "word": "persistent", "start": 19, "end": 29, "pos": "adj.", "meaning": "持久的，延续不断的", "collocation": "a remarkably persistent pattern"}, {"id": "u4bc_23", "unit": 4, "para": 4, "sentId": "u4_4.10", "sentLabel": "4.10", "word": "reserves", "start": 89, "end": 97, "pos": "v.", "meaning": "保留，预留", "collocation": "reserves a separate space for women"}, {"id": "u4bc_24", "unit": 4, "para": 4, "sentId": "u4_4.12", "sentLabel": "4.12", "word": "inconsistent", "start": 109, "end": 121, "pos": "adj.", "meaning": "不一致的，不相符的", "collocation": "inconsistent with their previous use"}, {"id": "u4bc_25", "unit": 4, "para": 4, "sentId": "u4_4.13", "sentLabel": "4.13", "word": "anthropologist", "start": 15, "end": 29, "pos": "n.", "meaning": "人类学家", "collocation": "an anthropologist who worked in India"}, {"id": "u4bc_26", "unit": 4, "para": 4, "sentId": "u4_4.13", "sentLabel": "4.13", "word": "modified", "start": 99, "end": 107, "pos": "v.-ed", "meaning": "改造，修改", "collocation": "modified their apartments"}, {"id": "u4bc_27", "unit": 4, "para": 4, "sentId": "u4_4.14", "sentLabel": "4.14", "word": "present", "start": 140, "end": 147, "pos": "adj.", "meaning": "在场的，出席的", "collocation": "when Western guests were present"}, {"id": "u4bc_28", "unit": 4, "para": 4, "sentId": "u4_4.15", "sentLabel": "4.15", "word": "surrounded", "start": 57, "end": 67, "pos": "v.-ed", "meaning": "被环绕的，包围的", "collocation": "an area surrounded by a wall"}, {"id": "u4bc_29", "unit": 4, "para": 4, "sentId": "u4_4.16", "sentLabel": "4.16", "word": "privacy", "start": 20, "end": 27, "pos": "n.", "meaning": "隐私，私密性", "collocation": "gives privacy to each residence group"}, {"id": "u4bc_30", "unit": 4, "para": 4, "sentId": "u4_4.17", "sentLabel": "4.17", "word": "reflecting", "start": 63, "end": 73, "pos": "v.-ing", "meaning": "反映，体现", "collocation": "reflecting the European value"}, {"id": "u4bc_31", "unit": 4, "para": 4, "sentId": "u4_4.17", "sentLabel": "4.17", "word": "pasted", "start": 139, "end": 145, "pos": "v.-ed", "meaning": "粘贴，糊上", "collocation": "pasted paper over the windows"}, {"id": "u4bc_32", "unit": 4, "para": 4, "sentId": "u4_4.17", "sentLabel": "4.17", "word": "recreate", "start": 172, "end": 180, "pos": "v.", "meaning": "重现，再造", "collocation": "to recreate the privacy"}, {"id": "u4bc_33", "unit": 4, "para": 4, "sentId": "u4_4.18", "sentLabel": "4.18", "word": "adaptation", "start": 71, "end": 81, "pos": "n.", "meaning": "适应，顺应", "collocation": "an adaptation to a densely populated environment"}, {"id": "u4bc_34", "unit": 4, "para": 4, "sentId": "u4_4.18", "sentLabel": "4.18", "word": "densely", "start": 87, "end": 94, "pos": "adv.", "meaning": "稠密地，密集地", "collocation": "a densely populated environment"}, {"id": "u4bc_35", "unit": 4, "para": 4, "sentId": "u4_4.18", "sentLabel": "4.18", "word": "populated", "start": 95, "end": 104, "pos": "v.-ed", "meaning": "人口居住的，人口稠密的", "collocation": "a densely populated environment"}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  var WEAK_KEY = "reading_b_cloze_weak_v1";
+  var CIRCLED = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+  var LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
+
+  var DATA = JSON.parse(document.getElementById("cloze-data").textContent);
+  var MODES = DATA.modes;
+  var PARAGRAPHS = DATA.paragraphs;
+  var CANDIDATES = DATA.candidates;
+  var CAND_BY_ID = {};
+  CANDIDATES.forEach(function (c) { CAND_BY_ID[c.id] = c; });
+
+  var state = {
+    modeId: "m1",
+    bankSize: 15,         // 15 (default) or 10
+    weakFirst: false,
+    showZh: false,
+    showPos: false,
+    showGlossary: false,
+    dockCollapsed: false,
+    blanks: [],           // 10 candidate objects in reading order
+    cards: [],            // 15 or 10 objects: { letter, cand }
+    fills: {},          // blankIdx -> cardIndex
+    activeBlankIdx: 0,
+    submitted: false,
+    weakIds: {}         // candId -> wrong count
+  };
+
+  var clearWeakTimer = null;
+
+  function loadWeak() {
+    try {
+      var raw = window.localStorage.getItem(WEAK_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") state.weakIds = parsed;
+      }
+    } catch (_e) {}
+  }
+
+  function saveWeak() {
+    try {
+      window.localStorage.setItem(WEAK_KEY, JSON.stringify(state.weakIds));
+    } catch (_e) {}
+  }
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function getMode(id) {
+    for (var i = 0; i < MODES.length; i++) {
+      if (MODES[i].id === id) return MODES[i];
+    }
+    return MODES[0];
+  }
+
+  function getModePool(mode) {
+    return CANDIDATES.filter(function (c) {
+      return c.unit === mode.unit && mode.paras.indexOf(c.para) !== -1;
+    });
+  }
+
+  function getSameUnitPool(mode) {
+    return CANDIDATES.filter(function (c) { return c.unit === mode.unit; });
+  }
+
+  function isAdjacent(a, b) {
+    if (a.sentId !== b.sentId) return false;
+    return Math.abs(a.start - b.end) <= 4 || Math.abs(b.start - a.end) <= 4;
+  }
+
+  function getOrderIndex(cand) {
+    return cand.para * 100000 + parseInt(cand.sentLabel.split(".")[1], 10) * 1000 + cand.start;
+  }
+
+  function pickTenBlanks(pool, weakFirst) {
+    // Try up to 40 attempts to satisfy non-adjacency and unique lowercase words
+    var target = 10;
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var ordered;
+      if (weakFirst) {
+        var weakOnes = shuffle(pool.filter(function (c) { return (state.weakIds[c.id] || 0) > 0; }));
+        var otherOnes = shuffle(pool.filter(function (c) { return (state.weakIds[c.id] || 0) === 0; }));
+        ordered = weakOnes.concat(otherOnes);
+      } else {
+        ordered = shuffle(pool);
+      }
+      var picked = [];
+      var usedWords = {};
+      for (var i = 0; i < ordered.length && picked.length < target; i++) {
+        var cand = ordered[i];
+        var lw = cand.word.toLowerCase();
+        if (usedWords[lw]) continue;
+        var adj = false;
+        for (var j = 0; j < picked.length; j++) {
+          if (isAdjacent(cand, picked[j])) { adj = true; break; }
+        }
+        if (adj) continue;
+        picked.push(cand);
+        usedWords[lw] = true;
+      }
+      if (picked.length === target) {
+        picked.sort(function (a, b) { return getOrderIndex(a) - getOrderIndex(b); });
+        return picked;
+      }
+    }
+    // Fallback without adjacency constraint (still unique words)
+    var fallback = shuffle(pool).slice(0, target);
+    fallback.sort(function (a, b) { return getOrderIndex(a) - getOrderIndex(b); });
+    return fallback;
+  }
+
+  function pickDistractors(mode, blanks, needCount) {
+    if (needCount <= 0) return [];
+    var usedIds = {};
+    var usedWords = {};
+    blanks.forEach(function (b) {
+      usedIds[b.id] = true;
+      usedWords[b.word.toLowerCase()] = true;
+    });
+
+    var posNeed = {};
+    blanks.forEach(function (b) { posNeed[b.pos] = (posNeed[b.pos] || 0) + 1; });
+
+    var modePool = getModePool(mode).filter(function (c) {
+      return !usedIds[c.id] && !usedWords[c.word.toLowerCase()];
+    });
+
+    // Prioritize same-mode candidates matching blanks' POS frequencies
+    var chosen = [];
+    var posOrder = shuffle(Object.keys(posNeed));
+    // Round-robin through needed POS buckets so distractors mirror the blanks' POS mix
+    var buckets = {};
+    posOrder.forEach(function (p) {
+      buckets[p] = shuffle(modePool.filter(function (c) { return c.pos === p; }));
+    });
+    var progressed = true;
+    while (chosen.length < needCount && progressed) {
+      progressed = false;
+      for (var i = 0; i < posOrder.length && chosen.length < needCount; i++) {
+        var p = posOrder[i];
+        if (posNeed[p] > 0 && buckets[p].length > 0) {
+          var cand = buckets[p].shift();
+          var lw = cand.word.toLowerCase();
+          if (!usedIds[cand.id] && !usedWords[lw]) {
+            chosen.push(cand);
+            usedIds[cand.id] = true;
+            usedWords[lw] = true;
+            posNeed[p]--;
+            progressed = true;
+          }
+        }
+      }
+    }
+
+    // Fill remainder from same mode pool (any POS)
+    if (chosen.length < needCount) {
+      var remMode = shuffle(modePool);
+      for (var j = 0; j < remMode.length && chosen.length < needCount; j++) {
+        var c2 = remMode[j];
+        var lw2 = c2.word.toLowerCase();
+        if (!usedIds[c2.id] && !usedWords[lw2]) {
+          chosen.push(c2);
+          usedIds[c2.id] = true;
+          usedWords[lw2] = true;
+        }
+      }
+    }
+
+    // Only if still short, supplement strictly from OTHER paragraphs of the SAME unit
+    if (chosen.length < needCount) {
+      var unitSupp = shuffle(getSameUnitPool(mode).filter(function (c) {
+        return !usedIds[c.id] && !usedWords[c.word.toLowerCase()];
+      }));
+      for (var k = 0; k < unitSupp.length && chosen.length < needCount; k++) {
+        var c3 = unitSupp[k];
+        var lw3 = c3.word.toLowerCase();
+        if (!usedIds[c3.id] && !usedWords[lw3]) {
+          chosen.push(c3);
+          usedIds[c3.id] = true;
+          usedWords[lw3] = true;
+        }
+      }
+    }
+
+    return chosen;
+  }
+
+  function generateSet(forceWeak) {
+    var mode = getMode(state.modeId);
+    var pool = getModePool(mode);
+    var useWeak = typeof forceWeak === "boolean" ? forceWeak : state.weakFirst;
+    var blanks = pickTenBlanks(pool, useWeak);
+    var distractors = pickDistractors(mode, blanks, state.bankSize - blanks.length);
+    var combined = shuffle(blanks.concat(distractors));
+    state.blanks = blanks;
+    state.cards = combined.map(function (c, i) {
+      return { letter: LETTERS[i], cand: c };
+    });
+    state.fills = {};
+    state.activeBlankIdx = 0;
+    state.submitted = false;
+    state.dockCollapsed = false;
+  }
+
+  function findNextUnfilled(fromIdx) {
+    var n = state.blanks.length;
+    for (var step = 1; step <= n; step++) {
+      var idx = (fromIdx + step) % n;
+      if (state.fills[idx] === undefined) return idx;
+    }
+    return -1;
+  }
+
+  function countFilled() {
+    return Object.keys(state.fills).length;
+  }
+
+  function findCardIndexByCandId(cid) {
+    for (var i = 0; i < state.cards.length; i++) {
+      if (state.cards[i].cand.id === cid) return i;
+    }
+    return -1;
+  }
+
+  function getCardUsedByBlank(cardIdx) {
+    var keys = Object.keys(state.fills);
+    for (var i = 0; i < keys.length; i++) {
+      var bi = parseInt(keys[i], 10);
+      if (state.fills[bi] === cardIdx) return bi;
+    }
+    return -1;
+  }
+
+  function renderHeader() {
+    var mode = getMode(state.modeId);
+    var modePool = getModePool(mode);
+    var weakCount = modePool.filter(function (c) { return (state.weakIds[c.id] || 0) > 0; }).length;
+
+    document.getElementById("st-filled").textContent = String(countFilled());
+    document.getElementById("st-weak").textContent = String(weakCount);
+
+    var scoreChip = document.getElementById("st-score-chip");
+    if (state.submitted) {
+      var right = 0;
+      state.blanks.forEach(function (b, idx) {
+        var ci = state.fills[idx];
+        if (ci !== undefined && state.cards[ci].cand.id === b.id) right++;
+      });
+      scoreChip.style.display = "";
+      document.getElementById("st-score").textContent = String(right);
+    } else {
+      scoreChip.style.display = "none";
+    }
+
+    var tabsEl = document.getElementById("mode-tabs");
+    tabsEl.innerHTML = MODES.map(function (m) {
+      var cls = "mode-btn" + (m.id === state.modeId ? " active" : "");
+      return '<button type="button" role="tab" class="' + cls + '" data-mode="' + m.id + '">' +
+        '<span class="mode-main">' + escHtml(m.label) + '</span>' +
+        '<span class="mode-sub">' + escHtml(m.subtitle) + '</span>' +
+      '</button>';
+    }).join("");
+
+    var btnBank = document.getElementById("btn-bank-size");
+    if (state.bankSize === 15) {
+      btnBank.textContent = "六级仿真 15 选 10";
+      btnBank.classList.add("on");
+    } else {
+      btnBank.textContent = "无干扰 10 选 10";
+      btnBank.classList.remove("on");
+    }
+
+    var btnWeak = document.getElementById("btn-weak-first");
+    btnWeak.textContent = "薄弱词优先抽题：" + (state.weakFirst ? "开" : "关");
+    btnWeak.classList.toggle("warn-on", state.weakFirst);
+
+    var btnZh = document.getElementById("btn-toggle-zh");
+    btnZh.textContent = state.showZh ? "隐藏中文译文" : "显示中文译文";
+    btnZh.classList.toggle("on", state.showZh);
+
+    var btnPos = document.getElementById("btn-toggle-pos");
+    btnPos.textContent = "词性提示：" + (state.showPos ? "开" : "关");
+    btnPos.classList.toggle("on", state.showPos);
+  }
+
+  function renderPassage() {
+    var mode = getMode(state.modeId);
+    document.getElementById("passage-title").textContent = mode.label + " · " + mode.subtitle;
+
+    // Map sentId -> array of { blankIdx, cand }
+    var bySent = {};
+    state.blanks.forEach(function (b, idx) {
+      if (!bySent[b.sentId]) bySent[b.sentId] = [];
+      bySent[b.sentId].push({ blankIdx: idx, cand: b });
+    });
+    Object.keys(bySent).forEach(function (sid) {
+      bySent[sid].sort(function (a, b) { return a.cand.start - b.cand.start; });
+    });
+
+    var activeParas = PARAGRAPHS.filter(function (p) {
+      return p.unit === mode.unit && mode.paras.indexOf(p.para) !== -1;
+    });
+
+    var html = activeParas.map(function (p) {
+      var enHtml = p.sentences.map(function (s) {
+        var items = bySent[s.id];
+        if (!items || items.length === 0) return escHtml(s.en);
+        var out = "";
+        var cursor = 0;
+        items.forEach(function (item) {
+          var bi = item.blankIdx;
+          var c = item.cand;
+          out += escHtml(s.en.slice(cursor, c.start));
+
+          var ci = state.fills[bi];
+          var isFilled = ci !== undefined;
+          var isActive = !state.submitted && state.activeBlankIdx === bi;
+          var cls = "blank-btn";
+          var inner = '<span class="b-num">' + CIRCLED[bi] + '</span>';
+          var fixHtml = "";
+
+          if (state.submitted) {
+            var isRight = isFilled && state.cards[ci].cand.id === c.id;
+            if (isRight) {
+              cls += " graded-ok";
+              inner += ' <span class="b-word">' + escHtml(state.cards[ci].letter + ". " + state.cards[ci].cand.word) + '</span>';
+            } else {
+              cls += isFilled ? " graded-bad" : " graded-empty";
+              if (isFilled) {
+                inner += ' <span class="b-word">' + escHtml(state.cards[ci].letter + ". " + state.cards[ci].cand.word) + '</span>';
+              } else {
+                inner += ' <span>未填</span>';
+              }
+              var rightIdx = findCardIndexByCandId(c.id);
+              var rightLetter = rightIdx >= 0 ? state.cards[rightIdx].letter : "?";
+              fixHtml =
+                '<span class="fix-pill">' +
+                  '<strong>正解 ' + escHtml(rightLetter + ". " + c.word) + '</strong>' +
+                  '<span class="fix-pos">' + escHtml(c.pos) + '</span>' +
+                  '<span>' + escHtml(c.meaning) + '</span>' +
+                  '<span class="fix-colloc">(' + escHtml(c.collocation) + ')</span>' +
+                '</span>';
+            }
+          } else {
+            if (isFilled) {
+              cls += " filled";
+              inner += ' <span class="b-word">' + escHtml(state.cards[ci].letter + ". " + state.cards[ci].cand.word) + '</span>';
+            } else {
+              inner += ' <span style="opacity:0.45;">____</span>';
+            }
+            if (isActive) cls += " active";
+          }
+
+          out += '<button type="button" class="' + cls + '" data-blank="' + bi + '">' + inner + '</button>' + fixHtml;
+          cursor = c.end;
+        });
+        out += escHtml(s.en.slice(cursor));
+        return out;
+      }).join(" ");
+
+      var zhHtml = state.showZh
+        ? '<p class="para-zh">' + escHtml(p.sentences.map(function (s) { return s.zh; }).join("")) + '</p>'
+        : "";
+
+      return '<div class="para-block">' +
+        '<div class="para-tag">' + escHtml(p.title) + '</div>' +
+        '<p class="para-en">' + enHtml + '</p>' +
+        zhHtml +
+      '</div>';
+    }).join("");
+
+    document.getElementById("passage-body").innerHTML = html;
+  }
+
+  function renderBank() {
+    var bankTitle = state.bankSize === 15 ? "词库（A–O · 15 选 10）" : "词库（A–J · 10 选 10）";
+    document.getElementById("bank-title").textContent = bankTitle;
+
+    var filled = countFilled();
+    var hintEl = document.getElementById("bank-active-hint");
+    if (state.submitted) {
+      hintEl.innerHTML = "已交卷判分 · 点击「换一套」重练";
+    } else if (state.activeBlankIdx >= 0 && state.activeBlankIdx < state.blanks.length) {
+      hintEl.innerHTML = "当前：<strong>" + CIRCLED[state.activeBlankIdx] + "</strong> · 已填 " + filled + "/10";
+    } else {
+      hintEl.innerHTML = "已全部填完 (" + filled + "/10) · 可交卷";
+    }
+
+    var dock = document.getElementById("bank-dock");
+    dock.classList.toggle("collapsed", state.dockCollapsed);
+    document.getElementById("btn-dock-collapse").textContent = state.dockCollapsed ? "展开词卡" : "收起";
+
+    var gridHtml = state.cards.map(function (card, ci) {
+      var usedBy = getCardUsedByBlank(ci);
+      var isUsed = usedBy !== -1;
+      var cls = "word-card" + (isUsed ? " used" : "");
+      var badge = isUsed ? '<span class="wc-badge">' + CIRCLED[usedBy] + '</span>' : "";
+      var posTag = state.showPos ? '<span class="wc-pos">' + escHtml(card.cand.pos) + '</span>' : "";
+      var disabledAttr = (isUsed || state.submitted) ? " disabled" : "";
+      return '<button type="button" class="' + cls + '" data-card="' + ci + '"' + disabledAttr + '>' +
+        badge +
+        '<span class="wc-top"><span class="wc-letter">' + escHtml(card.letter) + '.</span><span class="wc-word">' + escHtml(card.cand.word) + '</span></span>' +
+        posTag +
+      '</button>';
+    }).join("");
+
+    document.getElementById("bank-grid").innerHTML = gridHtml;
+
+    var desktopSub = document.getElementById("btn-submit-desktop");
+    var mobileSub = document.getElementById("btn-submit-mobile");
+    if (state.submitted) {
+      desktopSub.textContent = "再来一套新题";
+      mobileSub.textContent = "新一套";
+    } else {
+      desktopSub.textContent = "交卷判分";
+      mobileSub.textContent = "交卷";
+    }
+
+    var mode = getMode(state.modeId);
+    document.getElementById("bank-note").textContent =
+      "当前为 Unit " + mode.unit + " 独立词池，干扰词绝不混入其他单元";
+  }
+
+  function renderResult() {
+    var wrap = document.getElementById("result-wrap");
+    if (!state.submitted) {
+      wrap.innerHTML = "";
+      return;
+    }
+    var right = 0;
+    var itemsHtml = state.blanks.map(function (b, idx) {
+      var ci = state.fills[idx];
+      var isFilled = ci !== undefined;
+      var isRight = isFilled && state.cards[ci].cand.id === b.id;
+      if (isRight) right++;
+      var rIdx = findCardIndexByCandId(b.id);
+      var rLetter = rIdx >= 0 ? state.cards[rIdx].letter : "?";
+      var yourText = isFilled ? (state.cards[ci].letter + ". " + state.cards[ci].cand.word) : "未填";
+      return '<div class="result-item ' + (isRight ? "ri-ok" : "ri-bad") + '">' +
+        '<div class="ri-top">' +
+          '<span>' + CIRCLED[idx] + ' ' + (isRight ? "✓" : "✗") + '</span>' +
+          '<span>' + escHtml(rLetter + ". " + b.word) + '</span>' +
+          '<span class="fix-pos">' + escHtml(b.pos) + '</span>' +
+        '</div>' +
+        '<div>' + escHtml(b.meaning) + (isRight ? "" : " · 你选：" + escHtml(yourText)) + '</div>' +
+        '<div class="ri-colloc">' + escHtml(b.collocation) + '</div>' +
+      '</div>';
+    }).join("");
+
+    var wrongCount = 10 - right;
+    var retryWeakBtn = wrongCount > 0
+      ? '<button type="button" class="ctrl-btn primary" id="btn-retry-weak">薄弱词优先重练</button>'
+      : '<button type="button" class="ctrl-btn primary" id="btn-retry-next">满分！再抽一套</button>';
+
+    wrap.innerHTML =
+      '<div class="result-card' + (right === 10 ? " perfect" : "") + '">' +
+        '<div class="result-head">' +
+          '<div class="result-score">本次得分：<span>' + right + ' / 10</span>（' + (right * 10) + '%）' +
+            (wrongCount > 0 ? ' · 已记录 ' + wrongCount + ' 个薄弱词' : ' · 全部正确！') +
+          '</div>' +
+          retryWeakBtn +
+        '</div>' +
+        '<div class="result-list">' + itemsHtml + '</div>' +
+      '</div>';
+  }
+
+  function renderGlossary() {
+    var body = document.getElementById("glossary-body");
+    body.classList.toggle("open", state.showGlossary);
+    document.getElementById("glossary-arrow").textContent = state.showGlossary ? "收起 ▴" : "展开 ▾";
+    if (!state.showGlossary) return;
+
+    var html = PARAGRAPHS.map(function (p) {
+      var list = CANDIDATES.filter(function (c) { return c.unit === p.unit && c.para === p.para; });
+      var cards = list.map(function (c) {
+        var wc = state.weakIds[c.id] || 0;
+        var weakBadge = wc > 0 ? '<span class="g-weak-badge">错 ' + wc + ' 次</span>' : "";
+        return '<div class="g-item' + (wc > 0 ? " is-weak" : "") + '">' +
+          '<div class="g-word-row">' +
+            '<span><span class="g-word">' + escHtml(c.word) + '</span>' + weakBadge + '</span>' +
+            '<span class="g-pos">' + escHtml(c.pos) + '</span>' +
+          '</div>' +
+          '<div class="g-meaning">' + escHtml(c.meaning) + '</div>' +
+          '<div class="g-colloc">' + escHtml(c.collocation) + '</div>' +
+        '</div>';
+      }).join("");
+      return '<div class="g-para-group">' +
+        '<div class="g-para-head"><span>' + escHtml(p.title + " · " + p.unitTitle) + '</span><span>' + list.length + ' 词</span></div>' +
+        '<div class="g-grid">' + cards + '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("glossary-content").innerHTML = html;
+  }
+
+  function syncMobileDockPadding() {
+    var ws = document.getElementById("workspace");
+    var dock = document.getElementById("bank-dock");
+    if (window.innerWidth < 900 && dock) {
+      ws.style.paddingBottom = (dock.offsetHeight + 36) + "px";
+    } else {
+      ws.style.paddingBottom = "";
+    }
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderPassage();
+    renderBank();
+    renderResult();
+    renderGlossary();
+    syncMobileDockPadding();
+  }
+
+  function submitQuiz() {
+    if (state.submitted) {
+      generateSet();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    state.submitted = true;
+    state.blanks.forEach(function (b, idx) {
+      var ci = state.fills[idx];
+      var isRight = ci !== undefined && state.cards[ci].cand.id === b.id;
+      if (!isRight) {
+        state.weakIds[b.id] = (state.weakIds[b.id] || 0) + 1;
+      }
+    });
+    saveWeak();
+    renderAll();
+  }
+
+  // --- Event Listeners (pure click, zero inputs) ---
+  document.getElementById("mode-tabs").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-mode]");
+    if (!btn) return;
+    var nextId = btn.getAttribute("data-mode");
+    if (nextId === state.modeId) return;
+    state.modeId = nextId;
+    generateSet();
+    renderAll();
+  });
+
+  document.getElementById("btn-new-set").addEventListener("click", function () {
+    generateSet();
+    renderAll();
+  });
+
+  document.getElementById("btn-bank-size").addEventListener("click", function () {
+    state.bankSize = state.bankSize === 15 ? 10 : 15;
+    generateSet();
+    renderAll();
+  });
+
+  document.getElementById("btn-weak-first").addEventListener("click", function () {
+    state.weakFirst = !state.weakFirst;
+    generateSet();
+    renderAll();
+  });
+
+  document.getElementById("btn-toggle-zh").addEventListener("click", function () {
+    state.showZh = !state.showZh;
+    renderAll();
+  });
+
+  document.getElementById("btn-toggle-pos").addEventListener("click", function () {
+    state.showPos = !state.showPos;
+    renderAll();
+  });
+
+  document.getElementById("btn-glossary").addEventListener("click", function () {
+    state.showGlossary = !state.showGlossary;
+    renderGlossary();
+    syncMobileDockPadding();
+  });
+
+  document.getElementById("btn-clear-weak").addEventListener("click", function () {
+    var btn = document.getElementById("btn-clear-weak");
+    if (!btn.classList.contains("warn-on")) {
+      btn.classList.add("warn-on");
+      btn.textContent = "再点确认清空";
+      if (clearWeakTimer) clearTimeout(clearWeakTimer);
+      clearWeakTimer = setTimeout(function () {
+        btn.classList.remove("warn-on");
+        btn.textContent = "清空薄弱词库";
+      }, 4000);
+      return;
+    }
+    if (clearWeakTimer) clearTimeout(clearWeakTimer);
+    btn.classList.remove("warn-on");
+    btn.textContent = "清空薄弱词库";
+    state.weakIds = {};
+    saveWeak();
+    renderAll();
+  });
+
+  document.getElementById("passage-body").addEventListener("click", function (ev) {
+    if (state.submitted) return;
+    var blankBtn = ev.target.closest("[data-blank]");
+    if (!blankBtn) return;
+    var bi = parseInt(blankBtn.getAttribute("data-blank"), 10);
+    if (state.fills[bi] !== undefined) {
+      // Clicking a filled blank clears it, releases its card, and activates this blank
+      delete state.fills[bi];
+    }
+    state.activeBlankIdx = bi;
+    renderHeader();
+    renderPassage();
+    renderBank();
+  });
+
+  document.getElementById("bank-grid").addEventListener("click", function (ev) {
+    if (state.submitted) return;
+    var cardBtn = ev.target.closest("[data-card]");
+    if (!cardBtn || cardBtn.disabled) return;
+    var ci = parseInt(cardBtn.getAttribute("data-card"), 10);
+    if (getCardUsedByBlank(ci) !== -1) return;
+    var targetBlank = state.activeBlankIdx;
+    if (targetBlank < 0 || targetBlank >= state.blanks.length) {
+      targetBlank = findNextUnfilled(-1);
+    }
+    if (targetBlank === -1) return;
+    state.fills[targetBlank] = ci;
+    state.activeBlankIdx = findNextUnfilled(targetBlank);
+    renderHeader();
+    renderPassage();
+    renderBank();
+  });
+
+  document.getElementById("btn-submit-desktop").addEventListener("click", submitQuiz);
+  document.getElementById("btn-submit-mobile").addEventListener("click", submitQuiz);
+
+  document.getElementById("btn-clear-fills").addEventListener("click", function () {
+    if (state.submitted) return;
+    state.fills = {};
+    state.activeBlankIdx = 0;
+    renderAll();
+  });
+
+  document.getElementById("btn-dock-collapse").addEventListener("click", function () {
+    state.dockCollapsed = !state.dockCollapsed;
+    renderBank();
+    syncMobileDockPadding();
+  });
+
+  document.getElementById("result-wrap").addEventListener("click", function (ev) {
+    if (ev.target.closest("#btn-retry-weak")) {
+      state.weakFirst = true;
+      generateSet(true);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (ev.target.closest("#btn-retry-next")) {
+      generateSet();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(syncMobileDockPadding).observe(document.getElementById("bank-dock"));
+  }
+  window.addEventListener("resize", syncMobileDockPadding);
+
+  // Expose minimal read-only inspection API for automated tests
+  window.__CLOZE_APP__ = {
+    getState: function () { return state; },
+    getModes: function () { return MODES; },
+    getCandidates: function () { return CANDIDATES; },
+    getModePool: getModePool,
+    pickTenBlanks: pickTenBlanks,
+    pickDistractors: pickDistractors,
+    generateSet: generateSet,
+    renderAll: renderAll
+  };
+
+  loadWeak();
+  generateSet();
+  renderAll();
+})();
+</script>
+</body>
+</html>
